@@ -1,92 +1,125 @@
 {% extends "base.html" %}
 
-{% block title %}Worker Health Profile - ArogyaSethu Kerala{% endblock %}
+{% block title %}{{ t('profile', 'Worker Health Profile') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4">
   <div class="row justify-content-center">
     <div class="col-lg-10">
       <div class="card custom-card overflow-hidden">
-        <div class="card-header bg-primary text-white p-4 d-flex justify-content-between align-items-center">
+        <div class="card-header bg-primary text-white p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
           <div class="d-flex align-items-center gap-3">
             <div class="bg-white text-primary p-3 rounded-circle fs-3 fw-bold">
               {{ worker.full_name[0] }}
             </div>
             <div>
               <h3 class="fw-bold m-0">{{ worker.full_name }}</h3>
-              <p class="m-0 opacity-75 font-monospace">Health ID: {{ worker.health_id }}</p>
+              <p class="m-0 opacity-75 font-monospace"><span data-i18n="digital_health_id">{{ t('digital_health_id', 'Health ID') }}</span>: {{ worker.health_id }}</p>
             </div>
           </div>
           <a href="{{ url_for('worker.digital_card') }}" class="btn btn-light rounded-pill fw-bold text-primary">
-            <i class="fa-solid fa-id-card me-1"></i> Health Card
+            <i class="fa-solid fa-id-card me-1"></i> <span data-i18n="my_health_card">{{ t('my_health_card', 'Health Card') }}</span>
           </a>
         </div>
 
         <div class="card-body p-4">
           <form method="POST" action="{{ url_for('worker.profile') }}">
-            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">Personal & Origin Vitals</h5>
+            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2" data-i18n="personal_profile">{{ t('personal_profile', 'Personal & Origin Vitals') }}</h5>
             <div class="row g-3 mb-4">
               <div class="col-md-3">
-                <label class="form-label text-muted small mb-1">Age / Gender</label>
+                <label class="form-label text-muted small mb-1" data-i18n="age">{{ t('age', 'Age') }} / <span data-i18n="gender">{{ t('gender', 'Gender') }}</span></label>
                 <div class="fw-bold fs-6">{{ worker.age }} Yrs / {{ worker.gender }}</div>
               </div>
               <div class="col-md-3">
-                <label class="form-label text-muted small mb-1">Blood Group</label>
+                <label class="form-label text-muted small mb-1" data-i18n="blood_group">{{ t('blood_group', 'Blood Group') }}</label>
                 <div class="fw-bold fs-6 text-danger"><i class="fa-solid fa-droplet me-1"></i> {{ worker.blood_group }}</div>
               </div>
               <div class="col-md-3">
-                <label class="form-label text-muted small mb-1">Native State & District</label>
+                <label class="form-label text-muted small mb-1" data-i18n="native_state">{{ t('native_state', 'Native State & District') }}</label>
                 <div class="fw-bold fs-6">{{ worker.native_district }}, {{ worker.native_state }}</div>
               </div>
               <div class="col-md-3">
-                <label class="form-label text-muted small mb-1">Native Language</label>
+                <label class="form-label text-muted small mb-1" data-i18n="native_language">{{ t('native_language', 'Native Language') }}</label>
                 <div class="fw-bold fs-6 text-info">{{ worker.native_language }}</div>
               </div>
             </div>
 
-            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">Editable Contact & Kerala Address</h5>
+            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2"><i class="fa-solid fa-language me-2"></i> <span data-i18n="preferred_language">{{ t('preferred_language', 'Language Preferences') }}</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Mobile Phone Number</label>
+                <label class="form-label fw-semibold text-primary" data-i18n="preferred_language">{{ t('preferred_language', 'Preferred System Language') }}</label>
+                <select name="preferred_language" class="form-select border-primary">
+                  <option value="en" {% if worker.preferred_language == 'en' %}selected{% endif %}>English</option>
+                  <option value="hi" {% if worker.preferred_language == 'hi' %}selected{% endif %}>हिन्दी (Hindi)</option>
+                  <option value="ml" {% if worker.preferred_language == 'ml' %}selected{% endif %}>മലയാളം (Malayalam)</option>
+                  <option value="bn" {% if worker.preferred_language == 'bn' %}selected{% endif %}>বাংলা (Bengali)</option>
+                  <option value="as" {% if worker.preferred_language == 'as' %}selected{% endif %}>অসমীয়া (Assamese)</option>
+                  <option value="or" {% if worker.preferred_language == 'or' %}selected{% endif %}>ଓଡ଼ିଆ (Odia)</option>
+                  <option value="ta" {% if worker.preferred_language == 'ta' %}selected{% endif %}>தமிழ் (Tamil)</option>
+                  <option value="te" {% if worker.preferred_language == 'te' %}selected{% endif %}>తెలుగు (Telugu)</option>
+                  <option value="kn" {% if worker.preferred_language == 'kn' %}selected{% endif %}>ಕನ್ನಡ (Kannada)</option>
+                  <option value="gu" {% if worker.preferred_language == 'gu' %}selected{% endif %}>ગુજરાતી (Gujarati)</option>
+                  <option value="mr" {% if worker.preferred_language == 'mr' %}selected{% endif %}>मराठी (Marathi)</option>
+                  <option value="pa" {% if worker.preferred_language == 'pa' %}selected{% endif %}>ਪੰਜਾਬੀ (Punjabi)</option>
+                  <option value="ur" {% if worker.preferred_language == 'ur' %}selected{% endif %}>اردو (Urdu)</option>
+                  <option value="kok" {% if worker.preferred_language == 'kok' %}selected{% endif %}>कोंकणी (Konkani)</option>
+                  <option value="ks" {% if worker.preferred_language == 'ks' %}selected{% endif %}>کٲشُر / कश्मीरी (Kashmiri)</option>
+                  <option value="ne" {% if worker.preferred_language == 'ne' %}selected{% endif %}>नेपाली (Nepali)</option>
+                  <option value="mai" {% if worker.preferred_language == 'mai' %}selected{% endif %}>मैथिली (Maithili)</option>
+                  <option value="sa" {% if worker.preferred_language == 'sa' %}selected{% endif %}>संस्कृतम् (Sanskrit)</option>
+                  <option value="sd" {% if worker.preferred_language == 'sd' %}selected{% endif %}>سنڌي / सिन्धी (Sindhi)</option>
+                  <option value="mni" {% if worker.preferred_language == 'mni' %}selected{% endif %}>মৈতৈলোন্ / মণিপুরী (Manipuri)</option>
+                  <option value="brx" {% if worker.preferred_language == 'brx' %}selected{% endif %}>बड़ो (Bodo)</option>
+                  <option value="doi" {% if worker.preferred_language == 'doi' %}selected{% endif %}>डोगरी (Dogri)</option>
+                  <option value="sat" {% if worker.preferred_language == 'sat' %}selected{% endif %}>ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+                </select>
+                <small class="text-muted">The system interface will automatically load in this language whenever you log in.</small>
+              </div>
+            </div>
+
+            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2" data-i18n="current_district">{{ t('current_district', 'Editable Contact & Kerala Address') }}</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" data-i18n="phone">{{ t('phone', 'Mobile Phone Number') }}</label>
                 <input type="text" name="phone" class="form-control" value="{{ worker.phone }}" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Current Kerala District</label>
+                <label class="form-label fw-semibold" data-i18n="current_district">{{ t('current_district', 'Current Kerala District') }}</label>
                 <input type="text" name="current_kerala_district" class="form-control" value="{{ worker.current_kerala_district }}" required>
               </div>
               <div class="col-md-12">
-                <label class="form-label fw-semibold">Current Work / Labour Camp Address</label>
+                <label class="form-label fw-semibold" data-i18n="current_address">{{ t('current_address', 'Current Work / Labour Camp Address') }}</label>
                 <input type="text" name="current_address" class="form-control" value="{{ worker.current_address }}" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Emergency Contact Person Name</label>
+                <label class="form-label fw-semibold" data-i18n="emergency_contact_person">{{ t('emergency_contact_person', 'Emergency Contact Person Name') }}</label>
                 <input type="text" name="emergency_contact_name" class="form-control" value="{{ worker.emergency_contact_name }}" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Emergency Contact Mobile Phone</label>
+                <label class="form-label fw-semibold" data-i18n="emergency_contact">{{ t('emergency_contact', 'Emergency Contact Mobile Phone') }}</label>
                 <input type="text" name="emergency_contact_phone" class="form-control" value="{{ worker.emergency_contact_phone }}" required>
               </div>
             </div>
 
-            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">Medical History & Allergies</h5>
+            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2" data-i18n="medical_history">{{ t('medical_history', 'Medical History & Allergies') }}</h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Known Allergies</label>
+                <label class="form-label fw-semibold" data-i18n="allergies">{{ t('allergies', 'Known Allergies') }}</label>
                 <input type="text" name="allergies" class="form-control" value="{{ worker.allergies }}">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Existing Diseases</label>
+                <label class="form-label fw-semibold" data-i18n="major_diseases">{{ t('major_diseases', 'Existing Diseases') }}</label>
                 <input type="text" name="existing_diseases" class="form-control" value="{{ worker.existing_diseases }}">
               </div>
               <div class="col-md-12">
-                <label class="form-label fw-semibold">Current Daily Medications</label>
+                <label class="form-label fw-semibold" data-i18n="current_medicines">{{ t('current_medicines', 'Current Daily Medications') }}</label>
                 <input type="text" name="current_medications" class="form-control" value="{{ worker.current_medications }}">
               </div>
             </div>
 
             <div class="d-flex justify-content-end">
               <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold px-4">
-                <i class="fa-solid fa-floppy-disk me-2"></i> Save Profile Changes
+                <i class="fa-solid fa-floppy-disk me-2"></i> <span data-i18n="save_changes">{{ t('save_changes', 'Save Profile Changes') }}</span>
               </button>
             </div>
           </form>

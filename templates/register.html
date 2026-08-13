@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Migrant Worker Registration - Digital Health ID Generator{% endblock %}
+{% block title %}{{ t('register_worker', 'Migrant Worker Registration') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -13,55 +13,55 @@
               <i class="fa-solid fa-id-card-clip fs-2"></i>
             </div>
             <div>
-              <h3 class="fw-bold m-0">Migrant Worker Digital Health Registration</h3>
-              <p class="m-0 text-white-50 small">Create your portable Kerala Digital Health ID (KL-MW-XXXXX)</p>
+              <h3 class="fw-bold m-0" data-i18n="register_worker">{{ t('register_worker', 'Migrant Worker Digital Health Registration') }}</h3>
+              <p class="m-0 text-white-50 small" data-i18n="tagline">{{ t('tagline', 'Create your portable Kerala Digital Health ID (KL-MW-XXXXX)') }}</p>
             </div>
           </div>
         </div>
         <div class="card-body p-4 p-lg-5">
           <form method="POST" action="{{ url_for('auth.register') }}">
             <!-- Account Credentials -->
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-lock me-2"></i> 1. Portal Account Credentials</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-lock me-2"></i> 1. <span data-i18n="account_credentials">{{ t('account_credentials', 'Portal Account Credentials') }}</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Email Address *</label>
+                <label class="form-label fw-semibold" data-i18n="email">{{ t('email', 'Email Address') }} *</label>
                 <input type="email" name="email" class="form-control" placeholder="e.g. rajesh.mondal@gmail.com" required>
               </div>
               <div class="col-md-3">
-                <label class="form-label fw-semibold">Password *</label>
+                <label class="form-label fw-semibold" data-i18n="password">{{ t('password', 'Password') }} *</label>
                 <input type="password" name="password" class="form-control" placeholder="••••••••" required>
               </div>
               <div class="col-md-3">
-                <label class="form-label fw-semibold">Confirm Password *</label>
+                <label class="form-label fw-semibold" data-i18n="confirm_password">{{ t('confirm_password', 'Confirm Password') }} *</label>
                 <input type="password" name="confirm_password" class="form-control" placeholder="••••••••" required>
               </div>
             </div>
 
             <!-- Personal Profile -->
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-user me-2"></i> 2. Personal Profile Information</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-user me-2"></i> 2. <span data-i18n="personal_profile">{{ t('personal_profile', 'Personal Profile Information') }}</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Full Name *</label>
+                <label class="form-label fw-semibold" data-i18n="full_name">{{ t('full_name', 'Full Name') }} *</label>
                 <input type="text" name="full_name" class="form-control" placeholder="e.g. Rajesh Kumar Mondal" required>
               </div>
               <div class="col-md-3">
-                <label class="form-label fw-semibold">Date of Birth</label>
+                <label class="form-label fw-semibold" data-i18n="dob">{{ t('dob', 'Date of Birth') }}</label>
                 <input type="date" name="dob" class="form-control" value="1996-04-12">
               </div>
               <div class="col-md-1">
-                <label class="form-label fw-semibold">Age *</label>
+                <label class="form-label fw-semibold" data-i18n="age">{{ t('age', 'Age') }} *</label>
                 <input type="number" name="age" class="form-control" value="30" min="15" max="80" required>
               </div>
               <div class="col-md-2">
-                <label class="form-label fw-semibold">Gender *</label>
+                <label class="form-label fw-semibold" data-i18n="gender">{{ t('gender', 'Gender') }} *</label>
                 <select name="gender" class="form-select" required>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
+                  <option value="Male" data-i18n="male">{{ t('male', 'Male') }}</option>
+                  <option value="Female" data-i18n="female">{{ t('female', 'Female') }}</option>
+                  <option value="Other" data-i18n="other">{{ t('other', 'Other') }}</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Mobile Phone Number *</label>
+                <label class="form-label fw-semibold" data-i18n="phone">{{ t('phone', 'Mobile Phone Number') }} *</label>
                 <input type="tel" name="phone" class="form-control" placeholder="+91 98312 45678" required>
               </div>
               <div class="col-md-3">
@@ -78,11 +78,11 @@
               </div>
             </div>
 
-            <!-- Native Details -->
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-earth-asia me-2"></i> 3. Native & Origin Location</h5>
+            <!-- Native Details & Languages -->
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-earth-asia me-2"></i> 3. <span data-i18n="origin_location">{{ t('origin_location', 'Native & Origin Location') }}</span></h5>
             <div class="row g-3 mb-4">
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">Native State *</label>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold" data-i18n="native_state">{{ t('native_state', 'Native State') }} *</label>
                 <select name="native_state" class="form-select" required>
                   <option value="West Bengal">West Bengal</option>
                   <option value="Bihar">Bihar</option>
@@ -90,30 +90,89 @@
                   <option value="Odisha">Odisha</option>
                   <option value="Uttar Pradesh">Uttar Pradesh</option>
                   <option value="Jharkhand">Jharkhand</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                  <option value="Manipur">Manipur</option>
+                  <option value="Tripura">Tripura</option>
+                  <option value="Meghalaya">Meghalaya</option>
                   <option value="Other">Other State</option>
                 </select>
               </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">Native District *</label>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold" data-i18n="native_district">{{ t('native_district', 'Native District') }} *</label>
                 <input type="text" name="native_district" class="form-control" placeholder="e.g. Murshidabad" required>
               </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">Native Language *</label>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold" data-i18n="native_language">{{ t('native_language', 'Native Language') }} *</label>
                 <select name="native_language" class="form-select" required>
-                  <option value="Bengali">Bengali</option>
-                  <option value="Hindi">Hindi</option>
-                  <option value="Assamese">Assamese</option>
-                  <option value="Odia">Odia</option>
-                  <option value="Malayalam">Malayalam</option>
+                  <option value="Bengali">বাংলা (Bengali)</option>
+                  <option value="Hindi">हिन्दी (Hindi)</option>
+                  <option value="Assamese">অসমীয়া (Assamese)</option>
+                  <option value="Odia">ଓଡ଼ିଆ (Odia)</option>
+                  <option value="Tamil">தமிழ் (Tamil)</option>
+                  <option value="Telugu">తెలుగు (Telugu)</option>
+                  <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                  <option value="Malayalam">മലയാളം (Malayalam)</option>
+                  <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                  <option value="Marathi">मराठी (Marathi)</option>
+                  <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+                  <option value="Urdu">اردو (Urdu)</option>
+                  <option value="Nepali">नेपाली (Nepali)</option>
+                  <option value="Maithili">मैथिली (Maithili)</option>
+                  <option value="Konkani">कोंकणी (Konkani)</option>
+                  <option value="Kashmiri">کٲشُر / कश्मीरी (Kashmiri)</option>
+                  <option value="Santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+                  <option value="Bodo">बड़ो (Bodo)</option>
+                  <option value="Dogri">डोगरी (Dogri)</option>
+                  <option value="Manipuri">মৈতৈলোন্ / মণিপুরী (Manipuri)</option>
+                  <option value="Sindhi">سنڌي / सिन्धी (Sindhi)</option>
+                  <option value="Sanskrit">संस्कृतम् (Sanskrit)</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold text-primary" data-i18n="preferred_language">{{ t('preferred_language', 'Preferred Language') }} *</label>
+                <select name="preferred_language" class="form-select border-primary" required>
+                  <option value="en">English</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="ml">മലയാളം (Malayalam)</option>
+                  <option value="bn" selected>বাংলা (Bengali)</option>
+                  <option value="as">অসমীয়া (Assamese)</option>
+                  <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                  <option value="ta">தமிழ் (Tamil)</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  <option value="gu">ગુજરાતી (Gujarati)</option>
+                  <option value="mr">मराठी (Marathi)</option>
+                  <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                  <option value="ur">اردو (Urdu)</option>
+                  <option value="kok">कोंकणी (Konkani)</option>
+                  <option value="ks">کٲشُر / कश्मीरी (Kashmiri)</option>
+                  <option value="ne">नेपाली (Nepali)</option>
+                  <option value="mai">मैथिली (Maithili)</option>
+                  <option value="sa">संस्कृतम् (Sanskrit)</option>
+                  <option value="sd">سنڌي / सिन्धी (Sindhi)</option>
+                  <option value="mni">মৈতৈলোন্ / মণিপুরী (Manipuri)</option>
+                  <option value="brx">बड़ो (Bodo)</option>
+                  <option value="doi">डोगरी (Dogri)</option>
+                  <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
                 </select>
               </div>
             </div>
 
             <!-- Kerala Address -->
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-location-dot me-2"></i> 4. Current Kerala Location & Emergency Contact</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-location-dot me-2"></i> 4. <span data-i18n="current_district">{{ t('current_district', 'Current Kerala Location & Emergency Contact') }}</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Current Kerala District *</label>
+                <label class="form-label fw-semibold" data-i18n="current_district">{{ t('current_district', 'Current Kerala District') }} *</label>
                 <select name="current_kerala_district" class="form-select" required>
                   <option value="Ernakulam">Ernakulam (Kochi / Perumbavoor)</option>
                   <option value="Thiruvananthapuram">Thiruvananthapuram</option>
@@ -132,24 +191,24 @@
                 </select>
               </div>
               <div class="col-md-8">
-                <label class="form-label fw-semibold">Current Camp / Work Address *</label>
+                <label class="form-label fw-semibold" data-i18n="current_address">{{ t('current_address', 'Current Work / Labour Camp Address') }} *</label>
                 <input type="text" name="current_address" class="form-control" placeholder="e.g. Koyas Labour Camp, Perumbavoor" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Emergency Contact Person Name *</label>
+                <label class="form-label fw-semibold" data-i18n="emergency_contact_person">{{ t('emergency_contact_person', 'Emergency Contact Person Name') }} *</label>
                 <input type="text" name="emergency_contact_name" class="form-control" placeholder="Relative / Manager Name" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Emergency Contact Mobile Number *</label>
+                <label class="form-label fw-semibold" data-i18n="emergency_contact">{{ t('emergency_contact', 'Emergency Contact Mobile Number') }} *</label>
                 <input type="tel" name="emergency_contact_phone" class="form-control" placeholder="+91 98765 43210" required>
               </div>
             </div>
 
             <!-- Medical History -->
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-file-medical me-2"></i> 5. Initial Medical Profile</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-file-medical me-2"></i> 5. <span data-i18n="initial_medical_profile">{{ t('initial_medical_profile', 'Initial Medical Profile') }}</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-3">
-                <label class="form-label fw-semibold">Blood Group *</label>
+                <label class="form-label fw-semibold" data-i18n="blood_group">{{ t('blood_group', 'Blood Group') }} *</label>
                 <select name="blood_group" class="form-select" required>
                   <option value="A+">A+</option>
                   <option value="A-">A-</option>
@@ -162,40 +221,40 @@
                 </select>
               </div>
               <div class="col-md-3">
-                <label class="form-label fw-semibold">Vaccination Status</label>
+                <label class="form-label fw-semibold" data-i18n="vaccination_status">{{ t('vaccination_status', 'Vaccination Status') }}</label>
                 <select name="vaccination_status" class="form-select">
-                  <option value="Fully Vaccinated">Fully Vaccinated</option>
-                  <option value="Partially Vaccinated">Partially Vaccinated</option>
-                  <option value="Pending">Pending</option>
+                  <option value="Fully Vaccinated" data-i18n="fully_vaccinated">{{ t('fully_vaccinated', 'Fully Vaccinated') }}</option>
+                  <option value="Partially Vaccinated" data-i18n="partially_vaccinated">{{ t('partially_vaccinated', 'Partially Vaccinated') }}</option>
+                  <option value="Pending" data-i18n="pending">{{ t('pending', 'Pending') }}</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Known Allergies (if any)</label>
+                <label class="form-label fw-semibold" data-i18n="allergies">{{ t('allergies', 'Known Allergies (if any)') }}</label>
                 <input type="text" name="allergies" class="form-control" placeholder="e.g. Penicillin, Dust allergy, or None">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Existing Chronic Diseases</label>
+                <label class="form-label fw-semibold" data-i18n="major_diseases">{{ t('major_diseases', 'Existing Chronic Diseases') }}</label>
                 <input type="text" name="existing_diseases" class="form-control" placeholder="e.g. Asthma, High BP, Diabetes, or None">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Current Daily Medications</label>
+                <label class="form-label fw-semibold" data-i18n="current_medicines">{{ t('current_medicines', 'Current Daily Medications') }}</label>
                 <input type="text" name="current_medications" class="form-control" placeholder="e.g. Inhaler, BP medicines, or None">
               </div>
               <div class="col-md-12">
-                <label class="form-label fw-semibold">Previous Surgeries / Major Illnesses</label>
+                <label class="form-label fw-semibold" data-i18n="medical_history">{{ t('medical_history', 'Previous Surgeries / Major Illnesses') }}</label>
                 <input type="text" name="previous_medical_conditions" class="form-control" placeholder="e.g. Typhoid in 2024, or None">
               </div>
             </div>
 
             <div class="form-check mb-4">
               <input class="form-check-input" type="checkbox" id="terms" required checked>
-              <label class="form-check-label small text-muted" for="terms">
-                I hereby declare that the information provided is accurate. I understand my health record is protected under Kerala Digital Health consent rules.
+              <label class="form-check-label small text-muted" for="terms" data-i18n="terms_declare">
+                {{ t('terms_declare', 'I hereby declare that the information provided is accurate. I understand my health record is protected under Kerala Digital Health consent rules.') }}
               </label>
             </div>
 
             <button type="submit" class="btn btn-info btn-lg w-100 text-dark fw-bold rounded-pill shadow">
-              <i class="fa-solid fa-qrcode me-2"></i> Register & Generate Digital Health ID
+              <i class="fa-solid fa-qrcode me-2"></i> <span data-i18n="register_btn">{{ t('register_btn', 'Register & Generate Digital Health ID') }}</span>
             </button>
           </form>
         </div>

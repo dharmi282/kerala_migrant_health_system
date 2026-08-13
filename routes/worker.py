@@ -1,6 +1,5 @@
 import os
-from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app, send_from_directory
+from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app, send_from_directory, session
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from models import db
@@ -63,6 +62,11 @@ def profile():
         worker.existing_diseases = request.form.get('existing_diseases', worker.existing_diseases)
         worker.allergies = request.form.get('allergies', worker.allergies)
         worker.current_medications = request.form.get('current_medications', worker.current_medications)
+        
+        pref_lang = request.form.get('preferred_language')
+        if pref_lang:
+            worker.preferred_language = pref_lang
+            session['language'] = pref_lang
         
         db.session.commit()
         log_audit_event('migrant_worker', worker.full_name, 'Updated Profile Information', target_health_id=worker.health_id)

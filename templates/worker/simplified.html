@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Simple Mode - ArogyaSethu Kerala{% endblock %}
+{% block title %}{{ t('simple_mode', 'Simple Mode') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4 low-literacy-container">
   <!-- Top Banner -->
   <div class="alert alert-warning shadow-sm border-2 border-warning text-center p-3 rounded-4 mb-4">
-    <h3 class="fw-bold m-0 text-dark"><i class="fa-solid fa-eye me-2"></i> LALITHAM MODE / SIMPLE VIEW</h3>
+    <h3 class="fw-bold m-0 text-dark"><i class="fa-solid fa-eye me-2"></i> <span data-i18n="simple_mode">{{ t('simple_mode', 'LALITHAM MODE / SIMPLE VIEW') }}</span></h3>
     <p class="m-0 text-dark opacity-90 fs-5">Large buttons and spoken audio for easy health access.</p>
   </div>
 
@@ -15,9 +15,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('worker.digital_card') }}" class="big-icon-btn bg-primary text-white text-decoration-none">
         <i class="fa-solid fa-id-card"></i>
-        <span>MY HEALTH CARD</span>
-        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="My Digital Health Card and QR Code">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="my_health_card">{{ t('my_health_card', 'MY HEALTH CARD') }}</span>
+        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="{{ t('my_health_card', 'My Digital Health Card and QR Code') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -25,9 +25,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('worker.medical_history') }}" class="big-icon-btn bg-success text-white text-decoration-none">
         <i class="fa-solid fa-notes-medical"></i>
-        <span>DOCTOR REPORTS</span>
-        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="My Doctor Reports and Prescriptions">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="doctor_reports">{{ t('doctor_reports', 'DOCTOR REPORTS') }}</span>
+        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="{{ t('doctor_reports', 'My Doctor Reports and Prescriptions') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -35,9 +35,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('emergency_sos') }}" class="big-icon-btn bg-danger text-white text-decoration-none">
         <i class="fa-solid fa-phone-volume"></i>
-        <span>EMERGENCY SOS</span>
-        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="Emergency SOS Call 108 Ambulance">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="emergency_sos">{{ t('emergency_sos', 'EMERGENCY SOS') }}</span>
+        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="{{ t('emergency_sos', 'Emergency SOS Call 108 Ambulance') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -45,9 +45,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('worker.hospital_finder') }}" class="big-icon-btn bg-info text-dark text-decoration-none">
         <i class="fa-solid fa-hospital"></i>
-        <span>NEARBY HOSPITAL</span>
-        <button class="btn btn-sm btn-dark rounded-pill mt-1 speak-btn" data-speak-text="Find Nearby Government Hospitals in Kerala">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'NEARBY HOSPITAL') }}</span>
+        <button class="btn btn-sm btn-dark rounded-pill mt-1 speak-btn" data-speak-text="{{ t('nearby_hospitals', 'Find Nearby Government Hospitals in Kerala') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -55,9 +55,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('worker.ai_assistant') }}" class="big-icon-btn bg-warning text-dark text-decoration-none">
         <i class="fa-solid fa-robot"></i>
-        <span>HEALTH ASSISTANT</span>
-        <button class="btn btn-sm btn-dark rounded-pill mt-1 speak-btn" data-speak-text="Talk to AI Health Guidance Assistant">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="ai_assistant">{{ t('ai_assistant', 'HEALTH ASSISTANT') }}</span>
+        <button class="btn btn-sm btn-dark rounded-pill mt-1 speak-btn" data-speak-text="{{ t('ai_assistant', 'Talk to AI Health Guidance Assistant') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -65,9 +65,9 @@
     <div class="col-6 col-md-4">
       <a href="{{ url_for('worker.dashboard') }}" class="big-icon-btn bg-secondary text-white text-decoration-none">
         <i class="fa-solid fa-arrow-left"></i>
-        <span>FULL DASHBOARD</span>
-        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="Return to Full Standard Dashboard">
-          <i class="fa-solid fa-volume-high"></i> Listen
+        <span data-i18n="dashboard">{{ t('dashboard', 'FULL DASHBOARD') }}</span>
+        <button class="btn btn-sm btn-light rounded-pill mt-1 speak-btn" data-speak-text="{{ t('dashboard', 'Return to Full Standard Dashboard') }}">
+          <i class="fa-solid fa-volume-high"></i> <span data-i18n="listen">{{ t('listen', 'Listen') }}</span>
         </button>
       </a>
     </div>
@@ -77,17 +77,17 @@
   <div class="row g-4">
     <div class="col-md-6">
       <div class="card border-0 shadow-lg rounded-4 p-4 text-center bg-white">
-        <h4 class="fw-bold text-primary mb-3">YOUR HEALTH QR CODE</h4>
+        <h4 class="fw-bold text-primary mb-3" data-i18n="emergency_qr">{{ t('emergency_qr', 'YOUR HEALTH QR CODE') }}</h4>
         <img src="{{ qr_code }}" alt="QR Code" class="img-fluid mx-auto mb-3 border p-2 rounded" style="max-width:240px;">
-        <button class="btn btn-primary btn-lg rounded-pill fw-bold w-100 speak-btn" data-speak-text="Your unique Digital Health ID is {{ worker.health_id }}. Show this QR to the doctor.">
-          <i class="fa-solid fa-volume-high me-2"></i> Read Health ID: {{ worker.health_id }}
+        <button class="btn btn-primary btn-lg rounded-pill fw-bold w-100 speak-btn" data-speak-text="Your unique Digital Health ID is {{ worker.health_id }}.">
+          <i class="fa-solid fa-volume-high me-2"></i> <span data-i18n="digital_health_id">{{ t('digital_health_id', 'Health ID') }}</span>: {{ worker.health_id }}
         </button>
       </div>
     </div>
 
     <div class="col-md-6">
       <div class="card border-0 shadow-lg rounded-4 p-4 bg-white">
-        <h4 class="fw-bold text-success mb-3"><i class="fa-solid fa-pills me-2"></i> TODAY'S MEDICINE SCHEDULE</h4>
+        <h4 class="fw-bold text-success mb-3"><i class="fa-solid fa-pills me-2"></i> <span data-i18n="today_schedule">{{ t('today_schedule', "TODAY'S MEDICINE SCHEDULE") }}</span></h4>
         {% if active_prescriptions %}
           {% for med in active_prescriptions %}
             <div class="p-3 bg-light rounded-3 mb-3 border-start border-5 border-success d-flex justify-content-between align-items-center">
@@ -101,7 +101,7 @@
             </div>
           {% endfor %}
         {% else %}
-          <p class="text-muted fs-5">No daily medicines scheduled today.</p>
+          <p class="text-muted fs-5" data-i18n="no_records">{{ t('no_records', 'No daily medicines scheduled today.') }}</p>
         {% endif %}
       </div>
     </div>

@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from flask_login import login_user, logout_user, login_required, current_user
 from models import db
 from models.user import User
@@ -29,6 +29,8 @@ def login():
             flash('Successfully logged in!', 'success')
             
             if user.role == 'migrant_worker':
+                if user.worker_profile and user.worker_profile.preferred_language:
+                    session['language'] = user.worker_profile.preferred_language
                 return redirect(url_for('worker.dashboard'))
             elif user.role == 'doctor':
                 return redirect(url_for('doctor.dashboard'))
@@ -72,6 +74,7 @@ def register():
         native_state = request.form.get('native_state', 'West Bengal')
         native_district = request.form.get('native_district', 'Murshidabad')
         native_language = request.form.get('native_language', 'Bengali')
+        preferred_language = request.form.get('preferred_language', 'en')
         
         current_kerala_district = request.form.get('current_kerala_district', 'Ernakulam')
         current_address = request.form.get('current_address', 'Labour Camp, Perumbavoor')
@@ -102,6 +105,7 @@ def register():
             native_state=native_state,
             native_district=native_district,
             native_language=native_language,
+            preferred_language=preferred_language,
             current_kerala_district=current_kerala_district,
             current_address=current_address,
             emergency_contact_name=emergency_name,
@@ -118,6 +122,8 @@ def register():
         
         db.session.add(worker)
         db.session.commit()
+        
+        session['language'] = preferred_language
         
         log_audit_event('migrant_worker', full_name, 'Registration & Digital Health ID Generated', target_health_id=health_id, user_id=user.id)
         

@@ -19,6 +19,7 @@ class WorkerProfile(db.Model):
     native_state = db.Column(db.String(100), nullable=False)
     native_district = db.Column(db.String(100), nullable=False)
     native_language = db.Column(db.String(50), nullable=False)
+    preferred_language = db.Column(db.String(50), default='en')
     
     current_kerala_district = db.Column(db.String(100), nullable=False)
     current_address = db.Column(db.Text, nullable=False)

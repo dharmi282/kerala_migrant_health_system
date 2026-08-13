@@ -435,6 +435,21 @@ def seed_database():
             db.session.add(u)
             db.session.flush()
             
+            lang_map = {
+                'Bengali': 'bn',
+                'Hindi': 'hi',
+                'Assamese': 'as',
+                'Odia': 'or',
+                'Malayalam': 'ml',
+                'Tamil': 'ta',
+                'Telugu': 'te',
+                'Gujarati': 'gu',
+                'Marathi': 'mr',
+                'Punjabi': 'pa',
+                'Urdu': 'ur'
+            }
+            pref_lang = w.get('preferred_lang', lang_map.get(w['native_lang'], 'en'))
+            
             profile = WorkerProfile(
                 user_id=u.id,
                 health_id=w['health_id'],
@@ -447,6 +462,7 @@ def seed_database():
                 native_state=w['native_state'],
                 native_district=w['native_district'],
                 native_language=w['native_lang'],
+                preferred_language=pref_lang,
                 current_kerala_district=w['kerala_dist'],
                 current_address=w['address'],
                 emergency_contact_name=w['emerg_name'],

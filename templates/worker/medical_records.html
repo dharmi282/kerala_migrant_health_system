@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}Medical History & Reports - ArogyaSethu Kerala{% endblock %}
+{% block title %}{{ t('medical_records', 'Medical History & Reports') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4">
   <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
     <div>
-      <h2 class="fw-bold m-0"><i class="fa-solid fa-notes-medical text-primary me-2"></i> Medical History & Reports</h2>
-      <p class="text-muted m-0">Complete digital medical records and uploaded lab documents</p>
+      <h2 class="fw-bold m-0"><i class="fa-solid fa-notes-medical text-primary me-2"></i> <span data-i18n="medical_records">{{ t('medical_records', 'Medical History & Reports') }}</span></h2>
+      <p class="text-muted m-0" data-i18n="doctor_reports">{{ t('doctor_reports', 'Complete digital medical records and uploaded lab documents') }}</p>
     </div>
     <button class="btn btn-primary rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#uploadDocModal">
-      <i class="fa-solid fa-cloud-arrow-up me-2"></i> Upload Lab Report / Prescription
+      <i class="fa-solid fa-cloud-arrow-up me-2"></i> <span data-i18n="upload_report">{{ t('upload_report', 'Upload Lab Report / Prescription') }}</span>
     </button>
   </div>
 
   <!-- Medical History Timeline Section -->
   <div class="card custom-card mb-5">
     <div class="card-header bg-white py-3">
-      <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-timeline me-2"></i> Doctor Consultation History</h5>
+      <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-timeline me-2"></i> <span data-i18n="recent_consultations">{{ t('recent_consultations', 'Doctor Consultation History') }}</span></h5>
     </div>
     <div class="card-body">
       {% if records %}
@@ -35,35 +35,35 @@
 
                 <div class="row g-3 mb-2">
                   <div class="col-md-6">
-                    <strong class="text-dark small d-block">Symptoms:</strong>
+                    <strong class="text-dark small d-block"><span data-i18n="symptoms">{{ t('symptoms', 'Symptoms') }}</span>:</strong>
                     <span class="text-muted small">{{ rec.symptoms }}</span>
                   </div>
                   <div class="col-md-6">
-                    <strong class="text-dark small d-block">Tests Performed:</strong>
+                    <strong class="text-dark small d-block"><span data-i18n="tests_performed">{{ t('tests_performed', 'Tests Performed') }}</span>:</strong>
                     <span class="text-muted small">{{ rec.tests_performed or 'None' }}</span>
                   </div>
                 </div>
 
                 {% if rec.prescription_summary %}
                   <div class="bg-white p-3 rounded border mb-2">
-                    <strong class="text-success small d-block mb-1"><i class="fa-solid fa-prescription me-1"></i> Prescription & Dosage:</strong>
+                    <strong class="text-success small d-block mb-1"><i class="fa-solid fa-prescription me-1"></i> <span data-i18n="prescription_details">{{ t('prescription_details', 'Prescription & Dosage') }}</span>:</strong>
                     <div class="small text-dark">{{ rec.prescription_summary }}</div>
                   </div>
                 {% endif %}
 
                 {% if rec.doctor_notes %}
-                  <div class="small text-secondary mb-2"><strong>Doctor Notes:</strong> {{ rec.doctor_notes }}</div>
+                  <div class="small text-secondary mb-2"><strong><span data-i18n="doctor_notes">{{ t('doctor_notes', 'Doctor Notes') }}</span>:</strong> {{ rec.doctor_notes }}</div>
                 {% endif %}
 
                 {% if rec.follow_up_date %}
-                  <div class="badge bg-warning text-dark"><i class="fa-solid fa-bell me-1"></i> Next Follow-up Scheduled: {{ rec.follow_up_date }}</div>
+                  <div class="badge bg-warning text-dark"><i class="fa-solid fa-bell me-1"></i> <span data-i18n="follow_up">{{ t('follow_up', 'Next Follow-up Scheduled') }}</span>: {{ rec.follow_up_date }}</div>
                 {% endif %}
               </div>
             </div>
           {% endfor %}
         </div>
       {% else %}
-        <p class="text-muted m-0">No consultation records recorded yet.</p>
+        <p class="text-muted m-0" data-i18n="no_records">{{ t('no_records', 'No consultation records recorded yet.') }}</p>
       {% endif %}
     </div>
   </div>
@@ -71,7 +71,7 @@
   <!-- Uploaded Documents & Reports Section -->
   <div class="card custom-card">
     <div class="card-header bg-white py-3">
-      <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-file-pdf me-2"></i> Uploaded Diagnostic Reports & Prescriptions</h5>
+      <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-file-pdf me-2"></i> <span data-i18n="doctor_reports">{{ t('doctor_reports', 'Uploaded Diagnostic Reports & Prescriptions') }}</span></h5>
     </div>
     <div class="card-body p-0">
       {% if documents %}
@@ -79,12 +79,12 @@
           <table class="table table-hover align-middle m-0">
             <thead class="table-light">
               <tr>
-                <th>Document Name</th>
-                <th>Type</th>
-                <th>Uploaded By</th>
-                <th>Upload Date</th>
-                <th>File Size</th>
-                <th>Action</th>
+                <th data-i18n="doc_name">Document Name</th>
+                <th data-i18n="doc_type">Type</th>
+                <th data-i18n="uploaded_by">Uploaded By</th>
+                <th data-i18n="upload_date">Upload Date</th>
+                <th data-i18n="file_size">File Size</th>
+                <th data-i18n="actions">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -97,10 +97,10 @@
                   <td>{{ doc.file_size_kb }} KB</td>
                   <td>
                     <a href="{{ doc.file_path }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill me-1">
-                      <i class="fa-solid fa-eye"></i> View
+                      <i class="fa-solid fa-eye"></i> <span data-i18n="view">{{ t('view', 'View') }}</span>
                     </a>
                     <a href="{{ doc.file_path }}" download class="btn btn-sm btn-outline-secondary rounded-pill">
-                      <i class="fa-solid fa-download"></i> Download
+                      <i class="fa-solid fa-download"></i> <span data-i18n="download">{{ t('download', 'Download') }}</span>
                     </a>
                   </td>
                 </tr>
@@ -109,7 +109,7 @@
           </table>
         </div>
       {% else %}
-        <div class="p-4 text-center text-muted">No diagnostic documents uploaded yet.</div>
+        <div class="p-4 text-center text-muted" data-i18n="no_records">{{ t('no_records', 'No diagnostic documents uploaded yet.') }}</div>
       {% endif %}
     </div>
   </div>
@@ -120,13 +120,13 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content rounded-4 border-0 shadow">
       <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title fw-bold"><i class="fa-solid fa-cloud-arrow-up me-2"></i> Upload Medical Document</h5>
+        <h5 class="modal-title fw-bold"><i class="fa-solid fa-cloud-arrow-up me-2"></i> <span data-i18n="upload_report">{{ t('upload_report', 'Upload Medical Document') }}</span></h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <form method="POST" action="{{ url_for('worker.upload_document') }}" enctype="multipart/form-data">
         <div class="modal-body p-4">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Select Document Type *</label>
+            <label class="form-label fw-semibold" data-i18n="select_doc_type">{{ t('select_doc_type', 'Select Document Type') }} *</label>
             <select name="document_type" class="form-select" required>
               <option value="Blood Report">Blood Report</option>
               <option value="X-Ray Report">X-Ray Report</option>
@@ -138,14 +138,14 @@
             </select>
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold">Select File (PDF, PNG, JPG) *</label>
+            <label class="form-label fw-semibold" data-i18n="select_file">{{ t('select_file', 'Select File (PDF, PNG, JPG)') }} *</label>
             <input type="file" name="file" class="form-control" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" required>
             <small class="text-muted">Maximum file size limit: 16 MB</small>
           </div>
         </div>
         <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary rounded-pill fw-bold">Upload File</button>
+          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal" data-i18n="cancel">{{ t('cancel', 'Cancel') }}</button>
+          <button type="submit" class="btn btn-primary rounded-pill fw-bold" data-i18n="upload">{{ t('upload', 'Upload File') }}</button>
         </div>
       </form>
     </div>

@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, redirect, url_for, flash, request
+from flask import Flask, render_template, redirect, url_for, flash, request, session, jsonify
 from flask_login import LoginManager, current_user
 from config import Config
 from models import db
@@ -8,6 +8,16 @@ from models.worker import WorkerProfile
 from models.hospital import Hospital
 from utils.security import log_audit_event
 from utils.helpers import evaluate_health_alerts
+from utils.translations import (
+    SUPPORTED_LANGUAGES,
+    load_translations,
+    get_current_language,
+    is_rtl,
+    t,
+    _,
+    get_translations_for_lang,
+    get_all_translations
+)
 
 def create_app():
     app = Flask(__name__)
@@ -20,6 +30,9 @@ def create_app():
     # Initialize extensions
     db.init_app(app)
 
+    # Pre-load translation dictionaries into memory
+    load_translations()
+
     login_manager = LoginManager()
     login_manager.init_app(app)
     login_manager.login_view = 'auth.login'
@@ -28,6 +41,20 @@ def create_app():
     @login_manager.user_loader
     def load_user(user_id):
         return User.query.get(int(user_id))
+
+    # Context processor to expose translations and active language to all Jinja templates
+    @app.context_processor
+    def inject_translations():
+        lang = get_current_language()
+        rtl = is_rtl(lang)
+        return {
+            'current_lang': lang,
+            'is_rtl': rtl,
+            'lang_meta': SUPPORTED_LANGUAGES.get(lang, SUPPORTED_LANGUAGES['en']),
+            'SUPPORTED_LANGUAGES': SUPPORTED_LANGUAGES,
+            't': t,
+            '_': t
+        }
 
     # Register Blueprints
     from routes.auth import auth_bp
@@ -41,6 +68,45 @@ def create_app():
     app.register_blueprint(doctor_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(api_bp)
+
+    # Language Switcher Route
+    @app.route('/set_language/<lang>', methods=['GET', 'POST'])
+    def set_language(lang):
+        if lang in SUPPORTED_LANGUAGES:
+            session['language'] = lang
+            if current_user.is_authenticated and current_user.role == 'migrant_worker' and current_user.worker_profile:
+                current_user.worker_profile.preferred_language = lang
+                db.session.commit()
+
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
+            active_lang = session.get('language', 'en')
+            return jsonify({
+                'success': True,
+                'language': active_lang,
+                'is_rtl': is_rtl(active_lang),
+                'translations': get_translations_for_lang(active_lang)
+            })
+
+        target = request.args.get('next') or request.referrer or url_for('index')
+        return redirect(target)
+
+    # API Endpoints for Translations
+    @app.route('/api/translations/<lang>')
+    def api_get_translation(lang):
+        return jsonify(get_translations_for_lang(lang))
+
+    @app.route('/api/translations_bundle')
+    def api_get_all_translations():
+        return jsonify({
+            'languages': SUPPORTED_LANGUAGES,
+            'current': get_current_language(),
+            'is_rtl': is_rtl(),
+            'bundles': get_all_translations()
+        })
+
+    @app.route('/api/languages')
+    def api_languages():
+        return jsonify(SUPPORTED_LANGUAGES)
 
     # Index / Landing Page
     @app.route('/')

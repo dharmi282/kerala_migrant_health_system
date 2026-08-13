@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}AI Health Assistant - ArogyaSethu Kerala{% endblock %}
+{% block title %}{{ t('ai_assistant', 'AI Health Assistant') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4">
@@ -13,7 +13,7 @@
               <i class="fa-solid fa-robot"></i>
             </div>
             <div>
-              <h4 class="fw-bold m-0 text-info">ArogyaSethu AI Health Guidance Assistant</h4>
+              <h4 class="fw-bold m-0 text-info" data-i18n="ai_assistant">{{ t('ai_assistant', 'ArogyaSethu AI Health Guidance Assistant') }}</h4>
               <small class="text-white-50">Simple explanations for health terms, screening prep, & wellness tips</small>
             </div>
           </div>
@@ -27,7 +27,7 @@
               <i class="fa-solid fa-robot fs-5"></i>
             </div>
             <div class="bg-white p-3 rounded-4 shadow-sm border col-10">
-              <div class="fw-bold text-primary mb-1">Health Assistant</div>
+              <div class="fw-bold text-primary mb-1" data-i18n="ai_assistant">{{ t('ai_assistant', 'Health Assistant') }}</div>
               <p class="m-0 text-dark small">
                 Hello <strong>{{ worker.full_name }}</strong>! I am your ArogyaSethu Health Assistant. You can ask me questions like:
               </p>
@@ -47,7 +47,7 @@
             <div class="input-group">
               <input type="text" id="userInput" class="form-control form-control-lg border-2" placeholder="Ask a health question in simple words..." required>
               <button type="submit" class="btn btn-info px-4 text-dark fw-bold">
-                <i class="fa-solid fa-paper-plane me-1"></i> Ask AI
+                <i class="fa-solid fa-paper-plane me-1"></i> <span data-i18n="ask_ai">{{ t('ask_ai', 'Ask AI') }}</span>
               </button>
             </div>
           </form>

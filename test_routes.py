@@ -1,4 +1,9 @@
+import sys
+import io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
 from app import app
+from utils.translations import SUPPORTED_LANGUAGES, get_translations_for_lang, is_rtl
 
 def test_all_routes():
     client = app.test_client()
@@ -11,6 +16,8 @@ def test_all_routes():
         ('/emergency/scan/KL-MW-10245', 200),
         ('/api/analytics_data', 200),
         ('/api/search_workers?q=KL-MW', 200),
+        ('/api/languages', 200),
+        ('/api/translations_bundle', 200),
     ]
 
     print("--- TESTING PUBLIC & API ENDPOINTS ---")
@@ -18,6 +25,60 @@ def test_all_routes():
         res = client.get(route)
         print(f"GET {route} -> Status: {res.status_code}")
         assert res.status_code == expected_status, f"Expected {expected_status}, got {res.status_code}"
+
+    # Test All 23 Indian Language Endpoints
+    print("\n--- TESTING ALL 23 INDIAN LANGUAGE DICTIONARIES ---")
+    for lang_code in SUPPORTED_LANGUAGES.keys():
+        res = client.get(f'/api/translations/{lang_code}')
+        assert res.status_code == 200, f"Failed translation for {lang_code}"
+        data = res.get_json()
+        assert 'app_name' in data and 'digital_health_id' in data, f"Missing core keys in {lang_code}"
+        print(f"Language [{lang_code}] {SUPPORTED_LANGUAGES[lang_code]['name']} ({SUPPORTED_LANGUAGES[lang_code]['native']}) -> {len(data)} keys verified!")
+
+    # Test Language Switching & RTL Detection
+    print("\n--- TESTING LANGUAGE SWITCHING & RTL SESSIONS ---")
+    for lang_code in ['hi', 'ml', 'bn', 'ur', 'ta', 'te', 'as', 'or', 'gu', 'mr', 'ks', 'sat']:
+        res = client.get(f'/set_language/{lang_code}', follow_redirects=True)
+        assert res.status_code == 200
+        html = res.get_data(as_text=True)
+        if lang_code in ['ur', 'ks', 'sd']:
+            assert 'dir="rtl"' in html, f"RTL missing for {lang_code}"
+            print(f"Verified RTL layout for {lang_code}")
+        else:
+            assert 'dir="ltr"' in html or 'dir="rtl"' not in html
+            print(f"Verified LTR layout for {lang_code}")
+
+    # Test Worker Registration with Preferred Language
+    print("\n--- TESTING WORKER REGISTRATION WITH PREFERRED LANGUAGE ---")
+    reg_data = {
+        'email': 'new.worker.test@kerala.gov.in',
+        'password': 'Password@123',
+        'confirm_password': 'Password@123',
+        'full_name': 'Subrata Roy',
+        'dob': '1995-03-10',
+        'age': 31,
+        'gender': 'Male',
+        'phone': '+91 98311 00000',
+        'native_state': 'West Bengal',
+        'native_district': 'Malda',
+        'native_language': 'Bengali',
+        'preferred_language': 'bn',
+        'current_kerala_district': 'Ernakulam',
+        'current_address': 'Aluva Camp, Ernakulam',
+        'emergency_contact_name': 'Animesh Roy',
+        'emergency_contact_phone': '+91 98311 99999',
+        'blood_group': 'A+',
+        'existing_diseases': 'None',
+        'allergies': 'None',
+        'current_medications': 'None',
+        'previous_medical_conditions': 'None',
+        'vaccination_status': 'Fully Vaccinated',
+        'govt_id_type': 'Aadhaar',
+        'govt_id_number': '9988-7766-5544'
+    }
+    reg_res = client.post('/register', data=reg_data, follow_redirects=True)
+    assert reg_res.status_code == 200
+    print("New Worker Registered with preferred_language='bn' successfully!")
 
     # Test Worker Login & Dashboard
     print("\n--- TESTING MIGRANT WORKER FLOW ---")
@@ -81,7 +142,7 @@ def test_all_routes():
         print(f"GET {route} -> Status: {res.status_code}")
         assert res.status_code == expected_status
 
-    print("\nALL ROUTES AND ENDPOINTS TESTED SUCCESSFULLY WITH 100% PASS RATE!")
+    print("\nALL 23 LANGUAGES, AUTHENTICATION, REGISTRATION, SESSIONS, AND PORTAL ROUTES TESTED WITH 100% SUCCESS!")
 
 if __name__ == '__main__':
     test_all_routes()

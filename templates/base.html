@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ current_lang }}" dir="{{ 'rtl' if is_rtl else 'ltr' }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}ArogyaSethu Kerala - Migrant Worker Digital Health Portal{% endblock %}</title>
+  <title>{% block title %}{{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }} - {{ t('portal_subtitle', 'Migrant Worker Digital Health Portal') }}{% endblock %}</title>
   
+  <!-- Google Fonts: Noto Sans for Indian Scripts & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Meetei+Mayek:wght@400;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- FontAwesome 6 -->
@@ -19,23 +24,43 @@
 <body>
 
   <!-- Top Government Emblem Bar -->
-  <div class="bg-dark text-white py-1 px-3 fs-7 border-bottom border-secondary d-flex justify-content-between align-items-center">
+  <div class="bg-dark text-white py-1 px-3 fs-7 border-bottom border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div>
-      <span class="badge bg-danger me-2"><i class="fa-solid fa-flag"></i> Government of Kerala</span>
-      <small class="d-none d-md-inline">Department of Health Services & Labour Welfare | ArogyaSethu</small>
+      <span class="badge bg-danger me-2"><i class="fa-solid fa-flag"></i> <span data-i18n="govt_kerala">{{ t('govt_kerala', 'Government of Kerala') }}</span></span>
+      <small class="d-none d-md-inline" data-i18n="dept_name">{{ t('dept_name', 'Department of Health Services & Labour Welfare | ArogyaSethu') }}</small>
     </div>
     <div class="d-flex align-items-center gap-3">
-      <!-- Language Selector -->
-      <div class="d-flex align-items-center gap-1">
-        <i class="fa-solid fa-globe text-info"></i>
-        <select id="languageSelector" class="form-select form-select-sm py-0 bg-dark text-white border-secondary" style="width: 120px;">
-          <option value="en">English</option>
-          <option value="ml">മലയാളം</option>
-          <option value="hi">हिंदी</option>
+      <!-- 🌐 Language Selector with all 23 Indian Languages -->
+      <div class="d-flex align-items-center gap-1 lang-select-container">
+        <i class="fa-solid fa-globe text-info" title="{{ t('select_language', 'Select Language') }}"></i>
+        <select id="languageSelector" class="form-select form-select-sm py-0 bg-dark text-white border-secondary shadow-sm" style="min-width: 140px;" aria-label="Select Language">
+          <option value="en" {% if current_lang == 'en' %}selected{% endif %}>English</option>
+          <option value="hi" {% if current_lang == 'hi' %}selected{% endif %}>हिन्दी (Hindi)</option>
+          <option value="ml" {% if current_lang == 'ml' %}selected{% endif %}>മലയാളം (Malayalam)</option>
+          <option value="gu" {% if current_lang == 'gu' %}selected{% endif %}>ગુજરાતી (Gujarati)</option>
+          <option value="mr" {% if current_lang == 'mr' %}selected{% endif %}>मराठी (Marathi)</option>
+          <option value="bn" {% if current_lang == 'bn' %}selected{% endif %}>বাংলা (Bengali)</option>
+          <option value="ta" {% if current_lang == 'ta' %}selected{% endif %}>தமிழ் (Tamil)</option>
+          <option value="te" {% if current_lang == 'te' %}selected{% endif %}>తెలుగు (Telugu)</option>
+          <option value="kn" {% if current_lang == 'kn' %}selected{% endif %}>ಕನ್ನಡ (Kannada)</option>
+          <option value="or" {% if current_lang == 'or' %}selected{% endif %}>ଓଡ଼ିଆ (Odia)</option>
+          <option value="pa" {% if current_lang == 'pa' %}selected{% endif %}>ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="as" {% if current_lang == 'as' %}selected{% endif %}>অসমীয়া (Assamese)</option>
+          <option value="ur" {% if current_lang == 'ur' %}selected{% endif %}>اردو (Urdu)</option>
+          <option value="kok" {% if current_lang == 'kok' %}selected{% endif %}>कोंकणी (Konkani)</option>
+          <option value="ks" {% if current_lang == 'ks' %}selected{% endif %}>کٲشُر / कश्मीरी (Kashmiri)</option>
+          <option value="ne" {% if current_lang == 'ne' %}selected{% endif %}>नेपाली (Nepali)</option>
+          <option value="mai" {% if current_lang == 'mai' %}selected{% endif %}>मैथिली (Maithili)</option>
+          <option value="sa" {% if current_lang == 'sa' %}selected{% endif %}>संस्कृतम् (Sanskrit)</option>
+          <option value="sd" {% if current_lang == 'sd' %}selected{% endif %}>سنڌي / सिन्धी (Sindhi)</option>
+          <option value="mni" {% if current_lang == 'mni' %}selected{% endif %}>মৈতৈলোন্ / মণিপুরী (Manipuri)</option>
+          <option value="brx" {% if current_lang == 'brx' %}selected{% endif %}>बड़ो (Bodo)</option>
+          <option value="doi" {% if current_lang == 'doi' %}selected{% endif %}>डोगरी (Dogri)</option>
+          <option value="sat" {% if current_lang == 'sat' %}selected{% endif %}>ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
         </select>
       </div>
       <a href="{{ url_for('emergency_sos') }}" class="btn btn-danger btn-sm py-0 px-2 fw-bold animate-pulse">
-        <i class="fa-solid fa-triangle-exclamation"></i> Emergency SOS
+        <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="emergency_sos">{{ t('emergency_sos', 'Emergency SOS') }}</span>
       </a>
     </div>
   </div>
@@ -48,8 +73,8 @@
           <i class="fa-solid fa-heart-pulse text-danger fs-5"></i>
         </div>
         <div>
-          <div class="lh-1 fw-bold fs-5">ArogyaSethu <span class="text-info">Kerala</span></div>
-          <small class="fs-8 text-light opacity-75 fw-normal d-block" data-i18n="tagline">Migrant Worker Digital Health Portal</small>
+          <div class="lh-1 fw-bold fs-5"><span data-i18n="app_name">{{ t('app_name', 'ArogyaSethu') }}</span> <span class="text-info" data-i18n="kerala">{{ t('kerala', 'Kerala') }}</span></div>
+          <small class="fs-8 text-light opacity-75 fw-normal d-block" data-i18n="portal_subtitle">{{ t('portal_subtitle', 'Migrant Worker Digital Health Portal') }}</small>
         </div>
       </a>
       
@@ -60,25 +85,25 @@
       <div class="collapse navbar-collapse" id="navbarContent">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('index') }}"><i class="fa-solid fa-house"></i> <span data-i18n="home">Home</span></a>
+            <a class="nav-link" href="{{ url_for('index') }}"><i class="fa-solid fa-house"></i> <span data-i18n="home">{{ t('home', 'Home') }}</span></a>
           </li>
           
           {% if current_user.is_authenticated %}
             {% if current_user.role == 'migrant_worker' %}
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.dashboard') }}"><i class="fa-solid fa-chart-line"></i> <span data-i18n="dashboard">Dashboard</span></a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.digital_card') }}"><i class="fa-solid fa-id-card"></i> <span data-i18n="my_health_card">Health Card</span></a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.medical_history') }}"><i class="fa-solid fa-notes-medical"></i> <span data-i18n="medical_records">Records</span></a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.consents') }}"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="consents">Consent</span></a></li>
-              <li class="nav-item"><a class="nav-link text-warning" href="{{ url_for('worker.simplified') }}"><i class="fa-solid fa-eye"></i> <span data-i18n="simple_mode">Simple Mode</span></a></li>
-              <li class="nav-item"><a class="nav-link text-info" href="{{ url_for('worker.ai_assistant') }}"><i class="fa-solid fa-robot"></i> <span data-i18n="ai_assistant">AI Helper</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.dashboard') }}"><i class="fa-solid fa-chart-line"></i> <span data-i18n="dashboard">{{ t('dashboard', 'Dashboard') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.digital_card') }}"><i class="fa-solid fa-id-card"></i> <span data-i18n="my_health_card">{{ t('my_health_card', 'Health Card') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.medical_history') }}"><i class="fa-solid fa-notes-medical"></i> <span data-i18n="medical_records">{{ t('medical_records', 'Records') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.consents') }}"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="consents">{{ t('consents', 'Consent') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link text-warning" href="{{ url_for('worker.simplified') }}"><i class="fa-solid fa-eye"></i> <span data-i18n="simple_mode">{{ t('simple_mode', 'Simple Mode') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link text-info" href="{{ url_for('worker.ai_assistant') }}"><i class="fa-solid fa-robot"></i> <span data-i18n="ai_assistant">{{ t('ai_assistant', 'AI Helper') }}</span></a></li>
             {% elif current_user.role == 'doctor' %}
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor.dashboard') }}"><i class="fa-solid fa-user-doctor"></i> Doctor Portal</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor.patient_search') }}"><i class="fa-solid fa-magnifying-glass"></i> Search Worker</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor.dashboard') }}"><i class="fa-solid fa-user-doctor"></i> <span data-i18n="doctor_portal">{{ t('doctor_portal', 'Doctor Portal') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor.patient_search') }}"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="search_worker">{{ t('search_worker', 'Search Worker') }}</span></a></li>
             {% elif current_user.role == 'admin' %}
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-gauge-high"></i> Govt Portal</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.analytics') }}"><i class="fa-solid fa-chart-pie"></i> Analytics</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.health_camps') }}"><i class="fa-solid fa-campground"></i> Health Camps</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.audit_logs') }}"><i class="fa-solid fa-clipboard-list"></i> Audit Logs</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="govt_portal">{{ t('govt_portal', 'Govt Portal') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.analytics') }}"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="analytics">{{ t('analytics', 'Analytics') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.health_camps') }}"><i class="fa-solid fa-campground"></i> <span data-i18n="health_camps">{{ t('health_camps', 'Health Camps') }}</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.audit_logs') }}"><i class="fa-solid fa-clipboard-list"></i> <span data-i18n="audit_logs">{{ t('audit_logs', 'Audit Logs') }}</span></a></li>
             {% endif %}
 
             <li class="nav-item dropdown ms-lg-2">
@@ -87,13 +112,17 @@
                 <span class="badge bg-info text-dark ms-1">{{ current_user.role }}</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-end shadow">
-                <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket text-danger me-2"></i> Logout</a></li>
+                {% if current_user.role == 'migrant_worker' %}
+                  <li><a class="dropdown-item" href="{{ url_for('worker.profile') }}"><i class="fa-solid fa-user-gear text-primary me-2"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span></a></li>
+                  <li><hr class="dropdown-divider"></li>
+                {% endif %}
+                <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket text-danger me-2"></i> <span data-i18n="logout">{{ t('logout', 'Logout') }}</span></a></li>
               </ul>
             </li>
           {% else %}
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.hospital_finder') }}"><i class="fa-solid fa-hospital"></i> Hospitals</a></li>
-            <li class="nav-item"><a class="btn btn-outline-light btn-sm rounded-pill px-3 ms-lg-2" href="{{ url_for('auth.login') }}"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
-            <li class="nav-item"><a class="btn btn-info btn-sm text-dark fw-bold rounded-pill px-3" href="{{ url_for('auth.register') }}"><i class="fa-solid fa-user-plus"></i> Register Worker</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('worker.hospital_finder') }}"><i class="fa-solid fa-hospital"></i> <span data-i18n="hospitals">{{ t('hospitals', 'Hospitals') }}</span></a></li>
+            <li class="nav-item"><a class="btn btn-outline-light btn-sm rounded-pill px-3 ms-lg-2" href="{{ url_for('auth.login') }}"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="login">{{ t('login', 'Login') }}</span></a></li>
+            <li class="nav-item"><a class="btn btn-info btn-sm text-dark fw-bold rounded-pill px-3" href="{{ url_for('auth.register') }}"><i class="fa-solid fa-user-plus"></i> <span data-i18n="register_worker">{{ t('register_worker', 'Register Worker') }}</span></a></li>
           {% endif %}
         </ul>
       </div>
@@ -125,35 +154,35 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <h5 class="fw-bold text-info"><i class="fa-solid fa-heart-pulse text-danger"></i> ArogyaSethu Kerala</h5>
-          <p class="small text-white-50">
-            A comprehensive digital health identity & record management platform designed specifically for migrant workers in Kerala. Empowering portable, secure, and equitable healthcare access.
+          <h5 class="fw-bold text-info"><i class="fa-solid fa-heart-pulse text-danger"></i> <span data-i18n="app_name">{{ t('app_name', 'ArogyaSethu') }}</span> <span data-i18n="kerala">{{ t('kerala', 'Kerala') }}</span></h5>
+          <p class="small text-white-50" data-i18n="sdg_desc">
+            {{ t('sdg_desc', 'A comprehensive digital health identity & record management platform designed specifically for migrant workers in Kerala. Empowering portable, secure, and equitable healthcare access.') }}
           </p>
-          <div class="d-flex gap-2">
-            <span class="badge bg-success">SDG 3: Good Health</span>
-            <span class="badge bg-primary">SDG 8: Decent Work</span>
-            <span class="badge bg-warning text-dark">SDG 10: Reduced Inequalities</span>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-success" data-i18n="sdg_3_title">{{ t('sdg_3_title', 'SDG 3: Good Health & Well-Being') }}</span>
+            <span class="badge bg-primary" data-i18n="sdg_8_title">{{ t('sdg_8_title', 'SDG 8: Decent Work & Economic Growth') }}</span>
+            <span class="badge bg-warning text-dark" data-i18n="sdg_10_title">{{ t('sdg_10_title', 'SDG 10: Reduced Inequalities') }}</span>
           </div>
         </div>
         <div class="col-lg-2 col-md-4">
-          <h6 class="text-uppercase fw-bold text-light mb-3">Quick Links</h6>
+          <h6 class="text-uppercase fw-bold text-light mb-3" data-i18n="quick_actions">{{ t('quick_actions', 'Quick Links') }}</h6>
           <ul class="list-unstyled small">
-            <li><a href="{{ url_for('index') }}" class="text-white-50 text-decoration-none">Home</a></li>
-            <li><a href="{{ url_for('auth.register') }}" class="text-white-50 text-decoration-none">Worker Registration</a></li>
-            <li><a href="{{ url_for('worker.hospital_finder') }}" class="text-white-50 text-decoration-none">Nearby Hospitals</a></li>
-            <li><a href="{{ url_for('emergency_sos') }}" class="text-white-50 text-decoration-none">Emergency SOS</a></li>
+            <li><a href="{{ url_for('index') }}" class="text-white-50 text-decoration-none" data-i18n="home">{{ t('home', 'Home') }}</a></li>
+            <li><a href="{{ url_for('auth.register') }}" class="text-white-50 text-decoration-none" data-i18n="register_worker">{{ t('register_worker', 'Worker Registration') }}</a></li>
+            <li><a href="{{ url_for('worker.hospital_finder') }}" class="text-white-50 text-decoration-none" data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Nearby Hospitals') }}</a></li>
+            <li><a href="{{ url_for('emergency_sos') }}" class="text-white-50 text-decoration-none" data-i18n="emergency_sos">{{ t('emergency_sos', 'Emergency SOS') }}</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-4">
-          <h6 class="text-uppercase fw-bold text-light mb-3">Emergency Helplines</h6>
+          <h6 class="text-uppercase fw-bold text-light mb-3" data-i18n="emergency_sos">{{ t('emergency_sos', 'Emergency Helplines') }}</h6>
           <ul class="list-unstyled small text-white-50">
-            <li><i class="fa-solid fa-phone text-danger me-2"></i> Health Helpline (DISHA): <strong>1056</strong></li>
-            <li><i class="fa-solid fa-truck-medical text-warning me-2"></i> Ambulance Service: <strong>108</strong></li>
-            <li><i class="fa-solid fa-user-shield text-info me-2"></i> Labour Helpline: <strong>1800-425-1501</strong></li>
+            <li><i class="fa-solid fa-phone text-danger me-2"></i> <span data-i18n="disha_helpline">{{ t('disha_helpline', 'Health Helpline (DISHA)') }}</span>: <strong>1056</strong></li>
+            <li><i class="fa-solid fa-truck-medical text-warning me-2"></i> <span data-i18n="ambulance_service">{{ t('ambulance_service', 'Ambulance Service') }}</span>: <strong>108</strong></li>
+            <li><i class="fa-solid fa-user-shield text-info me-2"></i> <span data-i18n="labour_helpline">{{ t('labour_helpline', 'Labour Helpline') }}</span>: <strong>1800-425-1501</strong></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-4">
-          <h6 class="text-uppercase fw-bold text-light mb-3">Hackathon Demo Credentials</h6>
+          <h6 class="text-uppercase fw-bold text-light mb-3" data-i18n="demo_credentials">{{ t('demo_credentials', 'Hackathon Demo Credentials') }}</h6>
           <div class="bg-secondary bg-opacity-25 p-2 rounded small border border-secondary">
             <div><strong class="text-info">Worker:</strong> worker@kerala.gov.in / Worker@123</div>
             <div><strong class="text-warning">Doctor:</strong> dr.rahul@health.kerala.gov.in / Doctor@123</div>
@@ -163,7 +192,7 @@
       </div>
       <hr class="border-secondary my-4">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-white-50">
-        <div>&copy; 2026 Government of Kerala - Digital Health Record System for Migrant Workers. All rights reserved.</div>
+        <div data-i18n="all_rights_reserved">&copy; 2026 {{ t('govt_kerala', 'Government of Kerala') }} - {{ t('all_rights_reserved', 'All rights reserved.') }}</div>
         <div>Built for National Hackathon Demonstration</div>
       </div>
     </div>

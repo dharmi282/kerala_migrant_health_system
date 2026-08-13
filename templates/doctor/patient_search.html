@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Search Worker Patient - ArogyaSethu Kerala{% endblock %}
+{% block title %}{{ t('search_patient', 'Search Worker Patient') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4">
   <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
-    <h3 class="fw-bold text-primary mb-3"><i class="fa-solid fa-magnifying-glass me-2"></i> Worker Patient Search & QR Scan</h3>
+    <h3 class="fw-bold text-primary mb-3"><i class="fa-solid fa-magnifying-glass me-2"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Worker Patient Search & QR Scan') }}</span></h3>
     <form method="GET" action="{{ url_for('doctor.patient_search') }}" class="row g-3">
       <div class="col-md-7">
         <input type="text" name="q" class="form-control form-control-lg" placeholder="Search by Health ID (e.g. KL-MW-10245), Name, or Phone..." value="{{ query }}">
@@ -19,7 +19,7 @@
         </select>
       </div>
       <div class="col-md-2">
-        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Search</button>
+        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold" data-i18n="search">{{ t('search', 'Search') }}</button>
       </div>
     </form>
   </div>
@@ -35,13 +35,13 @@
           <table class="table table-hover align-middle m-0">
             <thead class="table-light">
               <tr>
-                <th>Digital Health ID</th>
-                <th>Full Worker Name</th>
-                <th>Age / Gender</th>
-                <th>Blood Group</th>
-                <th>Kerala Location</th>
-                <th>Native State</th>
-                <th>Actions</th>
+                <th data-i18n="digital_health_id">Digital Health ID</th>
+                <th data-i18n="full_name">Full Worker Name</th>
+                <th data-i18n="age">Age / Gender</th>
+                <th data-i18n="blood_group">Blood Group</th>
+                <th data-i18n="current_district">Kerala Location</th>
+                <th data-i18n="native_state">Native State</th>
+                <th data-i18n="actions">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -56,11 +56,11 @@
                   <td>
                     <div class="d-flex gap-2">
                       <a href="{{ url_for('doctor.patient_detail', health_id=w.health_id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                        <i class="fa-solid fa-folder-open"></i> Profile
+                        <i class="fa-solid fa-folder-open"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span>
                       </a>
                       <form method="POST" action="{{ url_for('doctor.request_consent', worker_id=w.id) }}" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-warning text-dark rounded-pill fw-bold">
-                          <i class="fa-solid fa-key me-1"></i> Request Consent
+                          <i class="fa-solid fa-key me-1"></i> <span data-i18n="request_consent">{{ t('request_consent', 'Request Consent') }}</span>
                         </button>
                       </form>
                     </div>
@@ -76,7 +76,7 @@
     <div class="alert alert-info text-center p-4 rounded-4 shadow-sm">
       <i class="fa-solid fa-triangle-exclamation fs-3 d-block mb-2 text-warning"></i>
       <h5>No migrant workers matching '{{ query }}' found.</h5>
-      <p class="m-0 text-muted">Verify the Digital Health ID or register the worker if new.</p>
+      <p class="m-0 text-muted" data-i18n="no_records">{{ t('no_records', 'Verify the Digital Health ID or register the worker if new.') }}</p>
     </div>
   {% endif %}
 </div>

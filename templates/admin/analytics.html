@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}District-wise Health Analytics - Government Dashboard{% endblock %}
+{% block title %}{{ t('district_analytics', 'District-wise Health Analytics') }} - {{ t('app_name', 'ArogyaSethu') }} {{ t('kerala', 'Kerala') }}{% endblock %}
 
 {% block content %}
 <div class="container py-4">
   <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div>
-        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-chart-pie me-2"></i> District-Wise Migrant Worker Health Analytics</h2>
-        <p class="text-muted m-0">Interactive aggregate public health analytics and demographic statistics for Kerala</p>
+        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-chart-pie me-2"></i> <span data-i18n="district_analytics">{{ t('district_analytics', 'District-Wise Migrant Worker Health Analytics') }}</span></h2>
+        <p class="text-muted m-0" data-i18n="analytics">{{ t('analytics', 'Interactive aggregate public health analytics and demographic statistics for Kerala') }}</p>
       </div>
       <span class="badge bg-success px-3 py-2 fs-6 rounded-pill">Live Data Feed</span>
     </div>
@@ -19,7 +19,7 @@
     <!-- District-wise Distribution Bar Chart -->
     <div class="col-lg-6">
       <div class="card custom-card p-4">
-        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-column me-2 text-primary"></i> Migrant Workers per Kerala District</h5>
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-column me-2 text-primary"></i> <span data-i18n="total_workers">{{ t('total_workers', 'Migrant Workers per Kerala District') }}</span></h5>
         <canvas id="districtChart" height="220"></canvas>
       </div>
     </div>
@@ -27,7 +27,7 @@
     <!-- Native State Demographics Doughnut Chart -->
     <div class="col-lg-6">
       <div class="card custom-card p-4">
-        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie me-2 text-info"></i> Native State Origin Distribution</h5>
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie me-2 text-info"></i> <span data-i18n="origin_location">{{ t('origin_location', 'Native State Origin Distribution') }}</span></h5>
         <canvas id="stateChart" height="220"></canvas>
       </div>
     </div>
@@ -35,7 +35,7 @@
     <!-- Vaccination Coverage Pie Chart -->
     <div class="col-lg-6">
       <div class="card custom-card p-4">
-        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-syringe me-2 text-success"></i> Vaccination Coverage Breakdown</h5>
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-syringe me-2 text-success"></i> <span data-i18n="vaccination_status">{{ t('vaccination_status', 'Vaccination Coverage Breakdown') }}</span></h5>
         <canvas id="vaccineChart" height="220"></canvas>
       </div>
     </div>
@@ -43,7 +43,7 @@
     <!-- Screening Camp Health Risk Indicators -->
     <div class="col-lg-6">
       <div class="card custom-card p-4">
-        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-heart-pulse me-2 text-danger"></i> Camp Health Screening Metrics</h5>
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-heart-pulse me-2 text-danger"></i> <span data-i18n="camp_screenings">{{ t('camp_screenings', 'Camp Health Screening Metrics') }}</span></h5>
         <canvas id="screeningChart" height="220"></canvas>
       </div>
     </div>
