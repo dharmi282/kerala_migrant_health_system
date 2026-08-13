@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Search Worker Patient - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+    <h3 class="fw-bold text-primary mb-3"><i class="fa-solid fa-magnifying-glass me-2"></i> Worker Patient Search & QR Scan</h3>
+    <form method="GET" action="{{ url_for('doctor.patient_search') }}" class="row g-3">
+      <div class="col-md-7">
+        <input type="text" name="q" class="form-control form-control-lg" placeholder="Search by Health ID (e.g. KL-MW-10245), Name, or Phone..." value="{{ query }}">
+      </div>
+      <div class="col-md-3">
+        <select name="district" class="form-select form-select-lg">
+          <option value="">All Kerala Districts</option>
+          {% for dist in ['Ernakulam', 'Thiruvananthapuram', 'Kozhikode', 'Thrissur', 'Palakkad', 'Kannur', 'Kollam'] %}
+            <option value="{{ dist }}" {% if selected_district == dist %}selected{% endif %}>{{ dist }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search Results Table -->
+  {% if workers %}
+    <div class="card custom-card">
+      <div class="card-header bg-white py-3">
+        <h5 class="fw-bold m-0 text-dark">Search Results (Found {{ workers|length }} Worker Profiles)</h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle m-0">
+            <thead class="table-light">
+              <tr>
+                <th>Digital Health ID</th>
+                <th>Full Worker Name</th>
+                <th>Age / Gender</th>
+                <th>Blood Group</th>
+                <th>Kerala Location</th>
+                <th>Native State</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for w in workers %}
+                <tr>
+                  <td class="font-monospace fw-bold text-primary">{{ w.health_id }}</td>
+                  <td class="fw-bold text-dark">{{ w.full_name }}</td>
+                  <td>{{ w.age }} Yrs / {{ w.gender }}</td>
+                  <td><span class="badge bg-danger">{{ w.blood_group }}</span></td>
+                  <td>{{ w.current_kerala_district }}</td>
+                  <td>{{ w.native_state }}</td>
+                  <td>
+                    <div class="d-flex gap-2">
+                      <a href="{{ url_for('doctor.patient_detail', health_id=w.health_id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                        <i class="fa-solid fa-folder-open"></i> Profile
+                      </a>
+                      <form method="POST" action="{{ url_for('doctor.request_consent', worker_id=w.id) }}" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-warning text-dark rounded-pill fw-bold">
+                          <i class="fa-solid fa-key me-1"></i> Request Consent
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {% elif query or selected_district %}
+    <div class="alert alert-info text-center p-4 rounded-4 shadow-sm">
+      <i class="fa-solid fa-triangle-exclamation fs-3 d-block mb-2 text-warning"></i>
+      <h5>No migrant workers matching '{{ query }}' found.</h5>
+      <p class="m-0 text-muted">Verify the Digital Health ID or register the worker if new.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

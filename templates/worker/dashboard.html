@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Worker Dashboard - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Welcome Banner -->
+  <div class="card border-0 shadow-sm rounded-4 bg-primary text-white p-4 mb-4" style="background: linear-gradient(135deg, #0d5c75 0%, #0f8a5f 100%);">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold">Migrant Worker Digital Portal</span>
+        <h2 class="fw-bold mb-1">Welcome, {{ worker.full_name }}</h2>
+        <p class="mb-0 opacity-90">Digital Health ID: <code class="bg-white text-dark px-2 py-1 rounded fw-bold fs-6">{{ worker.health_id }}</code> | Current District: <strong>{{ worker.current_kerala_district }}</strong></p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="{{ url_for('worker.digital_card') }}" class="btn btn-light btn-lg rounded-pill fw-bold text-primary shadow-sm">
+          <i class="fa-solid fa-id-card me-2"></i> View Digital Health Card
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rule-Based Health Alerts -->
+  {% if alerts %}
+    <div class="mb-4">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-bell text-warning me-2"></i> Health Alerts & Reminders</h5>
+      <div class="row g-3">
+        {% for alert in alerts %}
+          <div class="col-md-6">
+            <div class="alert alert-{{ alert.type }} shadow-sm m-0 border-start border-4 border-{{ alert.type }} rounded-3 d-flex align-items-start gap-3">
+              <i class="fa-solid fa-circle-exclamation fs-3 mt-1 text-{{ alert.type }}"></i>
+              <div>
+                <h6 class="fw-bold mb-1">{{ alert.title }}</h6>
+                <p class="small mb-0">{{ alert.message }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Quick Action Buttons Grid -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <a href="{{ url_for('worker.digital_card') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
+        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+          <i class="fa-solid fa-id-card fs-4"></i>
+        </div>
+        <h6 class="fw-bold m-0" data-i18n="my_health_card">My Health Card</h6>
+        <small class="text-muted">QR & Printable</small>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <a href="{{ url_for('worker.medical_history') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
+        <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+          <i class="fa-solid fa-notes-medical fs-4"></i>
+        </div>
+        <h6 class="fw-bold m-0" data-i18n="medical_records">Medical Records</h6>
+        <small class="text-muted">Prescriptions & Tests</small>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <a href="{{ url_for('worker.consents') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 position-relative">
+        {% if pending_consents %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ pending_consents|length }}
+          </span>
+        {% endif %}
+        <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+          <i class="fa-solid fa-shield-halved fs-4"></i>
+        </div>
+        <h6 class="fw-bold m-0" data-i18n="consents">Consent Access</h6>
+        <small class="text-muted">Doctor Permissions</small>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <a href="{{ url_for('worker.hospital_finder') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
+        <div class="bg-info bg-opacity-10 text-info rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+          <i class="fa-solid fa-hospital fs-4"></i>
+        </div>
+        <h6 class="fw-bold m-0" data-i18n="hospital_finder">Nearby Hospitals</h6>
+        <small class="text-muted">Government Clinics</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="row g-4">
+    <!-- Active Medicine Schedules & Vaccinations -->
+    <div class="col-lg-7">
+      <div class="card custom-card mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-pills me-2"></i> Active Medicine Reminders</h5>
+          <span class="badge bg-success">Today's Schedule</span>
+        </div>
+        <div class="card-body">
+          {% if active_prescriptions %}
+            <div class="list-group list-group-flush">
+              {% for item in active_prescriptions %}
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                  <div>
+                    <h6 class="fw-bold m-0 text-dark">{{ item.medicine_name }} <span class="badge bg-secondary ms-1">{{ item.dosage }}</span></h6>
+                    <small class="text-muted"><i class="fa-solid fa-clock text-info me-1"></i> {{ item.frequency }} (Times: {{ item.schedule_times }})</small>
+                  </div>
+                  <button class="btn btn-outline-success btn-sm rounded-pill speak-btn" data-speak-text="Take {{ item.medicine_name }} {{ item.dosage }}, {{ item.frequency }}">
+                    <i class="fa-solid fa-volume-high me-1"></i> Listen
+                  </button>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted m-0">No active daily medication prescribed.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Recent Consultation History Timeline -->
+      <div class="card custom-card">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-timeline me-2"></i> Recent Consultation Timeline</h5>
+          <a href="{{ url_for('worker.medical_history') }}" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+        </div>
+        <div class="card-body">
+          {% if recent_records %}
+            <div class="timeline">
+              {% for rec in recent_records %}
+                <div class="timeline-item">
+                  <div class="fw-bold text-dark fs-6">{{ rec.diagnosis }}</div>
+                  <div class="small text-muted mb-1"><i class="fa-solid fa-calendar me-1"></i> {{ rec.visit_date }} | {{ rec.hospital_name }} ({{ rec.doctor_name }})</div>
+                  <p class="small text-secondary mb-0"><strong>Symptoms:</strong> {{ rec.symptoms }}</p>
+                  {% if rec.follow_up_date %}
+                    <span class="badge bg-warning text-dark mt-2"><i class="fa-solid fa-calendar-check me-1"></i> Next Follow-up: {{ rec.follow_up_date }}</span>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted m-0">No past medical records logged yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: QR Code, Pending Consents, & Announcements -->
+    <div class="col-lg-5">
+      <!-- Quick QR Preview -->
+      <div class="card custom-card text-center p-4 mb-4">
+        <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-qrcode me-2"></i> Your Emergency QR Code</h6>
+        <img src="{{ qr_code }}" alt="Health QR Code" class="img-fluid mx-auto mb-2 border rounded p-2" style="max-width: 180px;">
+        <small class="text-muted d-block">Show this QR to doctors or emergency healthcare workers for quick vital info.</small>
+      </div>
+
+      <!-- Pending Doctor Consent Requests -->
+      {% if pending_consents %}
+        <div class="card border-warning shadow-sm rounded-3 mb-4">
+          <div class="card-header bg-warning text-dark py-2 font-semibold">
+            <i class="fa-solid fa-shield-halved me-1"></i> Doctor Access Request Pending
+          </div>
+          <div class="card-body">
+            {% for consent in pending_consents %}
+              <div class="mb-3 border-bottom pb-2">
+                <div class="fw-bold">{{ consent.doctor_name }}</div>
+                <small class="text-muted d-block">{{ consent.hospital_name }}</small>
+                <div class="d-flex gap-2 mt-2">
+                  <a href="{{ url_for('worker.consent_action', consent_id=consent.id, action='approve') }}" class="btn btn-sm btn-success fw-bold flex-fill rounded-pill">Approve 24h</a>
+                  <a href="{{ url_for('worker.consent_action', consent_id=consent.id, action='deny') }}" class="btn btn-sm btn-outline-danger flex-fill rounded-pill">Deny Access</a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Upcoming Screening Camps -->
+      <div class="card custom-card mb-4">
+        <div class="card-header bg-white py-3">
+          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-campground me-2"></i> Free Health Screening Camps</h6>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            {% for camp in upcoming_camps %}
+              <div class="list-group-item p-3">
+                <div class="fw-bold text-dark">{{ camp.title }}</div>
+                <small class="text-muted d-block"><i class="fa-solid fa-location-dot me-1 text-danger"></i> {{ camp.location }}</small>
+                <small class="text-primary d-block mb-2"><i class="fa-solid fa-calendar me-1"></i> Date: {{ camp.camp_date }} ({{ camp.camp_time }})</small>
+                <a href="{{ url_for('worker.register_camp', camp_id=camp.id) }}" class="btn btn-sm btn-info text-dark fw-bold rounded-pill">Register for Free Camp</a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Announcements -->
+      <div class="card custom-card">
+        <div class="card-header bg-white py-3">
+          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-bullhorn me-2"></i> Government Announcements</h6>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            {% for ann in announcements %}
+              <div class="list-group-item p-3">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <span class="fw-bold text-dark small">{{ ann.title }}</span>
+                  <span class="badge bg-secondary fs-8">{{ ann.target_district }}</span>
+                </div>
+                <p class="small text-muted m-0">{{ ann.content }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

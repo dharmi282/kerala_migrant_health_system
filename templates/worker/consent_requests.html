@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Consent Management - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="bg-primary text-white p-3 rounded-circle fs-3">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h3 class="fw-bold m-0 text-primary">Patient Access Consent Management</h3>
+        <p class="text-muted m-0">You own your health data. Doctors can view your full medical history only with your explicit permission.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card custom-card">
+    <div class="card-header bg-white py-3">
+      <h5 class="fw-bold m-0 text-dark"><i class="fa-solid fa-user-lock me-2 text-warning"></i> Access Permission History</h5>
+    </div>
+    <div class="card-body p-0">
+      {% if consents %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle m-0">
+            <table class="table table-hover align-middle m-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Doctor Name</th>
+                  <th>Hospital / Institution</th>
+                  <th>Requested Date</th>
+                  <th>Scope & Duration</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in consents %}
+                  <tr>
+                    <td class="fw-bold text-dark"><i class="fa-solid fa-user-doctor me-2 text-primary"></i> {{ c.doctor_name }}</td>
+                    <td>{{ c.hospital_name }}</td>
+                    <td><small class="text-muted">{{ c.requested_at }}</small></td>
+                    <td>
+                      <span class="badge bg-light text-dark border">{{ c.access_type }}</span>
+                      <small class="d-block text-muted">Duration: {{ c.access_duration }}</small>
+                    </td>
+                    <td>
+                      {% if c.status == 'approved' %}
+                        <span class="badge bg-success"><i class="fa-solid fa-circle-check me-1"></i> Approved (Active)</span>
+                      {% elif c.status == 'pending' %}
+                        <span class="badge bg-warning text-dark"><i class="fa-solid fa-clock me-1"></i> Pending Approval</span>
+                      {% elif c.status == 'rejected' %}
+                        <span class="badge bg-danger"><i class="fa-solid fa-circle-xmark me-1"></i> Rejected</span>
+                      {% else %}
+                        <span class="badge bg-secondary">Revoked / Expired</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if c.status == 'pending' %}
+                        <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='approve') }}" class="btn btn-sm btn-success rounded-pill fw-bold me-1">Grant 24h Access</a>
+                        <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='deny') }}" class="btn btn-sm btn-outline-danger rounded-pill">Deny</a>
+                      {% elif c.status == 'approved' %}
+                        <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='revoke') }}" class="btn btn-sm btn-danger rounded-pill fw-bold">Revoke Access Now</a>
+                      {% else %}
+                        <span class="text-muted small">No action needed</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </table>
+        </div>
+      {% else %}
+        <div class="p-4 text-center text-muted">No consent requests logged yet.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

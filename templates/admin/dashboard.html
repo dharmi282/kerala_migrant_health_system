@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Government Admin Dashboard - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Government Header Banner -->
+  <div class="card border-0 shadow-sm rounded-4 bg-dark text-white p-4 mb-4" style="background: linear-gradient(135deg, #063544 0%, #0d5c75 100%);">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-danger px-3 py-1 rounded-pill mb-2 fw-bold"><i class="fa-solid fa-flag me-1"></i> Government of Kerala</span>
+        <h2 class="fw-bold mb-1">Migrant Health Policy & Analytics Control Portal</h2>
+        <p class="mb-0 text-white-50">Department of Health Services & Labour Welfare | Kerala Digital Health Initiative</p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="{{ url_for('admin.analytics') }}" class="btn btn-info btn-lg rounded-pill fw-bold text-dark shadow-sm">
+          <i class="fa-solid fa-chart-pie me-2"></i> District Analytics
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Metrics Stat Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="card custom-card p-3 border-start border-4 border-primary">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fs-3 fw-bold text-primary">{{ total_workers }}</div>
+            <div class="small text-muted fw-semibold">Total Migrant Workers</div>
+          </div>
+          <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle">
+            <i class="fa-solid fa-users fs-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card custom-card p-3 border-start border-4 border-success">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fs-3 fw-bold text-success">{{ total_screenings }}</div>
+            <div class="small text-muted fw-semibold">Camp Screenings</div>
+          </div>
+          <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle">
+            <i class="fa-solid fa-clipboard-check fs-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card custom-card p-3 border-start border-4 border-info">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fs-3 fw-bold text-info">{{ vaccinated_workers }}</div>
+            <div class="small text-muted fw-semibold">Vaccinated Workers</div>
+          </div>
+          <div class="bg-info bg-opacity-10 text-info p-3 rounded-circle">
+            <i class="fa-solid fa-syringe fs-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card custom-card p-3 border-start border-4 border-warning">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fs-3 fw-bold text-warning text-dark">{{ total_records }}</div>
+            <div class="small text-muted fw-semibold">Medical Consultations</div>
+          </div>
+          <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle">
+            <i class="fa-solid fa-file-medical fs-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid: Security Audit Logs & Quick Admin Tools -->
+  <div class="row g-4">
+    <!-- Audit Trail -->
+    <div class="col-lg-8">
+      <div class="card custom-card h-100">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i> Real-time Security Audit Trail</h5>
+          <a href="{{ url_for('admin.audit_logs') }}" class="btn btn-sm btn-outline-primary rounded-pill">View All Logs</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle m-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Timestamp</th>
+                  <th>User Role</th>
+                  <th>User / Initiator</th>
+                  <th>Action Logged</th>
+                  <th>Target Health ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for log in recent_audits %}
+                  <tr>
+                    <td><small class="text-muted">{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                    <td>
+                      {% if log.user_role == 'migrant_worker' %}
+                        <span class="badge bg-info text-dark">Worker</span>
+                      {% elif log.user_role == 'doctor' %}
+                        <span class="badge bg-warning text-dark">Doctor</span>
+                      {% else %}
+                        <span class="badge bg-dark">Admin / SOS</span>
+                      {% endif %}
+                    </td>
+                    <td class="fw-semibold small">{{ log.user_name }}</td>
+                    <td><span class="small fw-semibold text-dark">{{ log.action }}</span></td>
+                    <td class="font-monospace small text-primary">{{ log.target_health_id or 'System' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Admin Actions -->
+    <div class="col-lg-4">
+      <div class="card custom-card mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-campground me-2"></i> Health Screening Camps</h6>
+          <a href="{{ url_for('admin.health_camps') }}" class="btn btn-sm btn-outline-success rounded-pill">+ Create Camp</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            {% for camp in upcoming_camps %}
+              <div class="list-group-item p-3">
+                <div class="fw-bold text-dark small">{{ camp.title }}</div>
+                <small class="text-muted d-block"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ camp.district }} - {{ camp.camp_date }}</small>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="card custom-card">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-bullhorn me-2"></i> Public Announcements</h6>
+          <a href="{{ url_for('admin.announcements') }}" class="btn btn-sm btn-outline-primary rounded-pill">+ Publish</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            {% for ann in recent_announcements %}
+              <div class="list-group-item p-3">
+                <div class="fw-bold text-dark small mb-1">{{ ann.title }}</div>
+                <small class="text-muted d-block">{{ ann.content[:80] }}...</small>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

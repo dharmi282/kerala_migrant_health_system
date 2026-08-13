@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}System Audit Logs - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i> Security Audit Trail & Access Logs</h2>
+        <p class="text-muted m-0">Immutable tracking of patient record views, consent approvals, emergency QR scans, and system actions</p>
+      </div>
+
+      <form method="GET" action="{{ url_for('admin.audit_logs') }}" class="d-flex gap-2">
+        <select name="role" class="form-select">
+          <option value="">All Roles</option>
+          <option value="migrant_worker" {% if filter_role == 'migrant_worker' %}selected{% endif %}>Migrant Worker</option>
+          <option value="doctor" {% if filter_role == 'doctor' %}selected{% endif %}>Doctor</option>
+          <option value="admin" {% if filter_role == 'admin' %}selected{% endif %}>Government Admin</option>
+        </select>
+        <input type="text" name="q" class="form-control" placeholder="Search Action / Health ID..." value="{{ query }}">
+        <button type="submit" class="btn btn-primary fw-bold">Filter</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card custom-card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle m-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Timestamp</th>
+              <th>Role</th>
+              <th>Initiated By</th>
+              <th>Action Details</th>
+              <th>Target Health ID</th>
+              <th>IP Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+              <tr>
+                <td><small class="text-muted fw-semibold">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</small></td>
+                <td>
+                  {% if log.user_role == 'migrant_worker' %}
+                    <span class="badge bg-info text-dark">Migrant Worker</span>
+                  {% elif log.user_role == 'doctor' %}
+                    <span class="badge bg-warning text-dark">Doctor</span>
+                  {% elif log.user_role == 'emergency_responder' %}
+                    <span class="badge bg-danger">Emergency Scan</span>
+                  {% else %}
+                    <span class="badge bg-dark">Govt Admin</span>
+                  {% endif %}
+                </td>
+                <td class="fw-bold text-dark">{{ log.user_name }}</td>
+                <td>
+                  <div class="fw-semibold text-dark">{{ log.action }}</div>
+                  {% if log.details %}
+                    <small class="text-muted">{{ log.details }}</small>
+                  {% endif %}
+                </td>
+                <td class="font-monospace fw-bold text-primary">{{ log.target_health_id or 'System' }}</td>
+                <td><small class="text-muted font-monospace">{{ log.ip_address }}</small></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

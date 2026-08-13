@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}District-wise Health Analytics - Government Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-chart-pie me-2"></i> District-Wise Migrant Worker Health Analytics</h2>
+        <p class="text-muted m-0">Interactive aggregate public health analytics and demographic statistics for Kerala</p>
+      </div>
+      <span class="badge bg-success px-3 py-2 fs-6 rounded-pill">Live Data Feed</span>
+    </div>
+  </div>
+
+  <!-- Chart Grid -->
+  <div class="row g-4 mb-4">
+    <!-- District-wise Distribution Bar Chart -->
+    <div class="col-lg-6">
+      <div class="card custom-card p-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-column me-2 text-primary"></i> Migrant Workers per Kerala District</h5>
+        <canvas id="districtChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Native State Demographics Doughnut Chart -->
+    <div class="col-lg-6">
+      <div class="card custom-card p-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie me-2 text-info"></i> Native State Origin Distribution</h5>
+        <canvas id="stateChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Vaccination Coverage Pie Chart -->
+    <div class="col-lg-6">
+      <div class="card custom-card p-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-syringe me-2 text-success"></i> Vaccination Coverage Breakdown</h5>
+        <canvas id="vaccineChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Screening Camp Health Risk Indicators -->
+    <div class="col-lg-6">
+      <div class="card custom-card p-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-heart-pulse me-2 text-danger"></i> Camp Health Screening Metrics</h5>
+        <canvas id="screeningChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const res = await fetch('/api/analytics_data');
+    const data = await res.json();
+
+    // 1. District Bar Chart
+    new Chart(document.getElementById('districtChart'), {
+      type: 'bar',
+      data: {
+        labels: data.districts.labels,
+        datasets: [{
+          label: 'Registered Workers',
+          data: data.districts.data,
+          backgroundColor: '#0d5c75',
+          borderRadius: 8
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // 2. Native State Doughnut Chart
+    new Chart(document.getElementById('stateChart'), {
+      type: 'doughnut',
+      data: {
+        labels: data.native_states.labels,
+        datasets: [{
+          data: data.native_states.data,
+          backgroundColor: ['#0d5c75', '#0f8a5f', '#00b4d8', '#f0ad4e', '#d9534f', '#6c757d']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // 3. Vaccination Pie Chart
+    new Chart(document.getElementById('vaccineChart'), {
+      type: 'pie',
+      data: {
+        labels: data.vaccination.labels,
+        datasets: [{
+          data: data.vaccination.data,
+          backgroundColor: ['#0f8a5f', '#f0ad4e', '#d9534f']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // 4. Screening Indicators Bar Chart
+    new Chart(document.getElementById('screeningChart'), {
+      type: 'bar',
+      data: {
+        labels: data.screenings.labels,
+        datasets: [{
+          label: 'Workers Screened',
+          data: data.screenings.data,
+          backgroundColor: ['#0f8a5f', '#d9534f', '#f0ad4e', '#00b4d8'],
+          borderRadius: 8
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+  } catch (err) {
+    console.error("Error loading Chart.js analytics:", err);
+  }
+});
+</script>
+{% endblock %}

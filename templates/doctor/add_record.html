@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Add Medical Record - {{ worker.full_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-primary text-white p-4">
+          <h3 class="fw-bold m-0"><i class="fa-solid fa-notes-medical me-2"></i> Add Authorized Medical Record</h3>
+          <p class="m-0 text-white-50">Patient: <strong>{{ worker.full_name }}</strong> (Health ID: <code>{{ worker.health_id }}</code>)</p>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+          <form method="POST" action="{{ url_for('doctor.add_record', health_id=worker.health_id) }}">
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Consultation / Visit Date *</label>
+                <input type="date" name="visit_date" class="form-control" value="2026-08-13" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Hospital / Clinic Facility *</label>
+                <input type="text" class="form-control" value="{{ doctor.hospital_name }}" readonly>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Chief Complaints / Symptoms *</label>
+                <textarea name="symptoms" class="form-control" rows="2" placeholder="e.g. Fever, cough, fatigue, joint pain..." required></textarea>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Clinical Diagnosis *</label>
+                <input type="text" name="diagnosis" class="form-control" placeholder="e.g. Upper Respiratory Tract Infection, Essential Hypertension..." required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Diagnostic Tests Performed</label>
+                <input type="text" name="tests_performed" class="form-control" placeholder="e.g. CBC Blood Test, Chest X-Ray">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Test Results Summary</label>
+                <input type="text" name="test_results" class="form-control" placeholder="e.g. Hemoglobin 13.5 g/dL, X-Ray Normal">
+              </div>
+            </div>
+
+            <!-- Medicine Prescriptions -->
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-prescription me-2"></i> Prescribed Medicines & Schedules</h5>
+            <div id="medicineContainer" class="mb-3">
+              <div class="row g-2 mb-2 medicine-row">
+                <div class="col-md-5">
+                  <input type="text" name="medicine_name[]" class="form-control" placeholder="Medicine Name (e.g. Paracetamol)">
+                </div>
+                <div class="col-md-3">
+                  <input type="text" name="medicine_dosage[]" class="form-control" placeholder="Dosage (e.g. 500mg)">
+                </div>
+                <div class="col-md-4">
+                  <input type="text" name="medicine_freq[]" class="form-control" placeholder="Frequency (e.g. Twice daily after meals)">
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill mb-4" onclick="addMedicineRow()">
+              <i class="fa-solid fa-plus me-1"></i> Add Another Medicine
+            </button>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Prescription Overall Summary / Instructions</label>
+                <textarea name="prescription_summary" class="form-control" rows="2" placeholder="e.g. Drink warm fluids, take rest for 3 days..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Doctor Clinical Notes (Internal)</label>
+                <input type="text" name="doctor_notes" class="form-control" placeholder="Additional observations or dietary recommendations">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Follow-up Date (if needed)</label>
+                <input type="date" name="follow_up_date" class="form-control" value="2026-08-25">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="{{ url_for('doctor.patient_detail', health_id=worker.health_id) }}" class="btn btn-outline-secondary rounded-pill">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold px-5">
+                <i class="fa-solid fa-floppy-disk me-2"></i> Save Consultation Record
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function addMedicineRow() {
+  const container = document.getElementById('medicineContainer');
+  const div = document.createElement('div');
+  div.className = 'row g-2 mb-2 medicine-row';
+  div.innerHTML = `
+    <div class="col-md-5">
+      <input type="text" name="medicine_name[]" class="form-control" placeholder="Medicine Name">
+    </div>
+    <div class="col-md-3">
+      <input type="text" name="medicine_dosage[]" class="form-control" placeholder="Dosage">
+    </div>
+    <div class="col-md-4">
+      <input type="text" name="medicine_freq[]" class="form-control" placeholder="Frequency">
+    </div>
+  `;
+  container.appendChild(div);
+}
+</script>
+{% endblock %}

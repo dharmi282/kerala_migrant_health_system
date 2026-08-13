@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Login - ArogyaSethu Kerala{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card border-0 shadow-lg rounded-4 p-4">
+        <div class="text-center mb-4">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-circle mx-auto p-3 d-inline-flex mb-2">
+            <i class="fa-solid fa-user-lock fs-2"></i>
+          </div>
+          <h3 class="fw-bold">{% if forgot_mode %}Reset Password{% else %}System Login{% endif %}</h3>
+          <p class="text-muted small">Access your secure ArogyaSethu Kerala health portal</p>
+        </div>
+
+        {% if forgot_mode %}
+          <form method="POST" action="{{ url_for('auth.forgot_password') }}">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Enter Registered Email</label>
+              <input type="email" name="email" class="form-control form-control-lg" placeholder="e.g. worker@kerala.gov.in" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold">Send Reset Link</button>
+            <div class="text-center mt-3">
+              <a href="{{ url_for('auth.login') }}" class="text-decoration-none small">Back to Login</a>
+            </div>
+          </form>
+        {% else %}
+          <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email Address</label>
+              <input type="email" name="email" class="form-control form-control-lg" placeholder="worker@kerala.gov.in" required>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <label class="form-label fw-bold">Password</label>
+                <a href="{{ url_for('auth.forgot_password') }}" class="small text-decoration-none">Forgot password?</a>
+              </div>
+              <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-info btn-lg w-100 text-dark fw-bold rounded-pill shadow-sm mb-3">
+              <i class="fa-solid fa-right-to-bracket me-2"></i> Login to Portal
+            </button>
+          </form>
+
+          <div class="text-center border-top pt-3 mt-3">
+            <p class="small text-muted">Are you a new migrant worker in Kerala?</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary rounded-pill w-100 fw-semibold">
+              <i class="fa-solid fa-user-plus me-1"></i> Register New Digital Health ID
+            </a>
+          </div>
+
+          <div class="bg-light p-3 rounded-3 mt-4 text-center border">
+            <small class="fw-bold text-dark d-block mb-1">Quick Demo Login Shortcuts:</small>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <button class="btn btn-sm btn-outline-info text-dark" onclick="fillCreds('worker@kerala.gov.in', 'Worker@123')">Worker</button>
+              <button class="btn btn-sm btn-outline-warning text-dark" onclick="fillCreds('dr.rahul@health.kerala.gov.in', 'Doctor@123')">Doctor</button>
+              <button class="btn btn-sm btn-outline-success" onclick="fillCreds('admin@kerala.gov.in', 'Admin@123')">Govt Admin</button>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function fillCreds(email, pass) {
+  document.querySelector('input[name="email"]').value = email;
+  document.querySelector('input[name="password"]').value = pass;
+}
+</script>
+{% block extra_css %}{% endblock %}
+{% endblock %}
