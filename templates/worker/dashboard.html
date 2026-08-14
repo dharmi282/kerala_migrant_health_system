@@ -5,16 +5,16 @@
 {% block content %}
 <div class="container py-4">
   <!-- Welcome Banner -->
-  <div class="card border-0 shadow-sm rounded-4 bg-primary text-white p-4 mb-4" style="background: linear-gradient(135deg, #0d5c75 0%, #0f8a5f 100%);">
+  <div class="card border-0 shadow-sm rounded-4 text-white p-4 mb-4" style="background: linear-gradient(135deg, var(--navy-heading) 0%, var(--teal-primary) 100%);">
     <div class="row align-items-center">
       <div class="col-lg-8">
-        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold" data-i18n="portal_subtitle">{{ t('portal_subtitle', 'Migrant Worker Digital Portal') }}</span>
-        <h2 class="fw-bold mb-1">Welcome, {{ worker.full_name }}</h2>
-        <p class="mb-0 opacity-90"><span data-i18n="digital_health_id">{{ t('digital_health_id', 'Digital Health ID') }}</span>: <code class="bg-white text-dark px-2 py-1 rounded fw-bold fs-6">{{ worker.health_id }}</code> | <span data-i18n="current_district">{{ t('current_district', 'Current District') }}</span>: <strong>{{ worker.current_kerala_district }}</strong></p>
+        <span class="badge px-3 py-1 rounded-pill mb-2 fw-bold" style="background-color: #fef3c7; color: #92400e;" data-i18n="portal_subtitle">{{ t('portal_subtitle', 'Migrant Worker Digital Portal') }}</span>
+        <h2 class="fw-bold mb-1 text-white">Welcome, {{ worker.full_name }}</h2>
+        <p class="mb-0 text-white-50"><span data-i18n="digital_health_id">{{ t('digital_health_id', 'Digital Health ID') }}</span>: <code class="bg-white text-dark px-2 py-1 rounded fw-bold fs-6">{{ worker.health_id }}</code> | <span data-i18n="current_district">{{ t('current_district', 'Current District') }}</span>: <strong class="text-white">{{ worker.current_kerala_district }}</strong></p>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="{{ url_for('worker.digital_card') }}" class="btn btn-light btn-lg rounded-pill fw-bold text-primary shadow-sm">
-          <i class="fa-solid fa-id-card me-2"></i> <span data-i18n="view_card">{{ t('view_card', 'View Digital Health Card') }}</span>
+        <a href="{{ url_for('worker.digital_card') }}" class="btn btn-light btn-lg rounded-pill fw-bold shadow-sm" style="color: var(--teal-primary);">
+          <i class="fa-solid fa-id-card me-2"></i> <span data-i18n="view_card">{{ t('view_card', 'View Health Card') }}</span>
         </a>
       </div>
     </div>
@@ -23,15 +23,15 @@
   <!-- Rule-Based Health Alerts -->
   {% if alerts %}
     <div class="mb-4">
-      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-bell text-warning me-2"></i> <span data-i18n="health_alerts">{{ t('health_alerts', 'Health Alerts & Reminders') }}</span></h5>
+      <h5 class="fw-bold mb-3" style="color: var(--navy-heading);"><i class="fa-solid fa-bell text-warning me-2"></i> <span data-i18n="health_alerts">{{ t('health_alerts', 'Health Alerts & Reminders') }}</span></h5>
       <div class="row g-3">
         {% for alert in alerts %}
           <div class="col-md-6">
-            <div class="alert alert-{{ alert.type }} shadow-sm m-0 border-start border-4 border-{{ alert.type }} rounded-3 d-flex align-items-start gap-3">
+            <div class="alert alert-{{ alert.type }} shadow-sm m-0 border-0 border-start border-4 border-{{ alert.type }} rounded-3 d-flex align-items-start gap-3 bg-white">
               <i class="fa-solid fa-circle-exclamation fs-3 mt-1 text-{{ alert.type }}"></i>
               <div>
                 <h6 class="fw-bold mb-1">{{ alert.title }}</h6>
-                <p class="small mb-0">{{ alert.message }}</p>
+                <p class="small mb-0 text-muted">{{ alert.message }}</p>
               </div>
             </div>
           </div>
@@ -43,46 +43,46 @@
   <!-- Quick Action Buttons Grid -->
   <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-      <a href="{{ url_for('worker.digital_card') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
-        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+      <a href="{{ url_for('worker.digital_card') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 border-0">
+        <div class="rounded-circle p-3 mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:56px; height:56px; background-color: #f0fdfa; color: #008080;">
           <i class="fa-solid fa-id-card fs-4"></i>
         </div>
-        <h6 class="fw-bold m-0" data-i18n="my_health_card">{{ t('my_health_card', 'My Health Card') }}</h6>
+        <h6 class="fw-bold m-0" style="color: var(--navy-heading);" data-i18n="my_health_card">{{ t('my_health_card', 'My Health Card') }}</h6>
         <small class="text-muted" data-i18n="print_card">{{ t('print_card', 'QR & Printable') }}</small>
       </a>
     </div>
 
     <div class="col-6 col-md-3">
-      <a href="{{ url_for('worker.medical_history') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
-        <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+      <a href="{{ url_for('worker.medical_history') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 border-0">
+        <div class="rounded-circle p-3 mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:56px; height:56px; background-color: #ecfdf5; color: #059669;">
           <i class="fa-solid fa-notes-medical fs-4"></i>
         </div>
-        <h6 class="fw-bold m-0" data-i18n="medical_records">{{ t('medical_records', 'Medical Records') }}</h6>
+        <h6 class="fw-bold m-0" style="color: var(--navy-heading);" data-i18n="medical_records">{{ t('medical_records', 'Medical Records') }}</h6>
         <small class="text-muted" data-i18n="doctor_reports">{{ t('doctor_reports', 'Prescriptions & Tests') }}</small>
       </a>
     </div>
 
     <div class="col-6 col-md-3">
-      <a href="{{ url_for('worker.consents') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 position-relative">
+      <a href="{{ url_for('worker.consents') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 border-0 position-relative">
         {% if pending_consents %}
           <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
             {{ pending_consents|length }}
           </span>
         {% endif %}
-        <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+        <div class="rounded-circle p-3 mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:56px; height:56px; background-color: #fef3c7; color: #d97706;">
           <i class="fa-solid fa-shield-halved fs-4"></i>
         </div>
-        <h6 class="fw-bold m-0" data-i18n="consents">{{ t('consents', 'Consent Access') }}</h6>
+        <h6 class="fw-bold m-0" style="color: var(--navy-heading);" data-i18n="consents">{{ t('consents', 'Consent Access') }}</h6>
         <small class="text-muted" data-i18n="consent_access">{{ t('consent_access', 'Doctor Permissions') }}</small>
       </a>
     </div>
 
     <div class="col-6 col-md-3">
-      <a href="{{ url_for('worker.hospital_finder') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100">
-        <div class="bg-info bg-opacity-10 text-info rounded-circle p-3 mx-auto mb-2" style="width:55px; height:55px;">
+      <a href="{{ url_for('worker.hospital_finder') }}" class="card custom-card p-3 text-center text-decoration-none text-dark h-100 border-0">
+        <div class="rounded-circle p-3 mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:56px; height:56px; background-color: #e0f2fe; color: #0284c7;">
           <i class="fa-solid fa-hospital fs-4"></i>
         </div>
-        <h6 class="fw-bold m-0" data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Nearby Hospitals') }}</h6>
+        <h6 class="fw-bold m-0" style="color: var(--navy-heading);" data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Nearby Hospitals') }}</h6>
         <small class="text-muted" data-i18n="hospitals">{{ t('hospitals', 'Government Clinics') }}</small>
       </a>
     </div>
@@ -90,11 +90,11 @@
 
   <!-- Main Content Grid -->
   <div class="row g-4">
-    <!-- Active Medicine Schedules & Vaccinations -->
+    <!-- Active Medicine Schedules & Timeline -->
     <div class="col-lg-7">
-      <div class="card custom-card mb-4">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-pills me-2"></i> <span data-i18n="active_medicines">{{ t('active_medicines', 'Active Medicine Reminders') }}</span></h5>
+      <div class="card custom-card mb-4 border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-pills me-2 text-teal"></i> <span data-i18n="active_medicines">{{ t('active_medicines', 'Active Medicine Reminders') }}</span></h5>
           <span class="badge bg-success" data-i18n="today_schedule">{{ t('today_schedule', "Today's Schedule") }}</span>
         </div>
         <div class="card-body">
@@ -119,10 +119,10 @@
       </div>
 
       <!-- Recent Consultation History Timeline -->
-      <div class="card custom-card">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-timeline me-2"></i> <span data-i18n="recent_consultations">{{ t('recent_consultations', 'Recent Consultation Timeline') }}</span></h5>
-          <a href="{{ url_for('worker.medical_history') }}" class="btn btn-sm btn-outline-primary rounded-pill" data-i18n="view_all">{{ t('view_all', 'View All') }}</a>
+      <div class="card custom-card border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-timeline me-2 text-primary"></i> <span data-i18n="recent_consultations">{{ t('recent_consultations', 'Recent Consultation Timeline') }}</span></h5>
+          <a href="{{ url_for('worker.medical_history') }}" class="btn btn-sm btn-navy-outline" data-i18n="view_all">{{ t('view_all', 'View All') }}</a>
         </div>
         <div class="card-body">
           {% if recent_records %}
@@ -145,25 +145,25 @@
       </div>
     </div>
 
-    <!-- Right Sidebar: QR Code, Pending Consents, & Announcements -->
+    <!-- Right Sidebar: QR Code, Pending Consents, Camps -->
     <div class="col-lg-5">
       <!-- Quick QR Preview -->
-      <div class="card custom-card text-center p-4 mb-4">
-        <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-qrcode me-2"></i> <span data-i18n="emergency_qr">{{ t('emergency_qr', 'Your Emergency QR Code') }}</span></h6>
-        <img src="{{ qr_code }}" alt="Health QR Code" class="img-fluid mx-auto mb-2 border rounded p-2" style="max-width: 180px;">
-        <small class="text-muted d-block" data-i18n="vital_info">{{ t('vital_info', 'Show this QR to doctors or emergency healthcare workers for quick vital info.') }}</small>
+      <div class="card custom-card text-center p-4 mb-4 border-0">
+        <h6 class="fw-bold mb-3" style="color: var(--navy-heading);"><i class="fa-solid fa-qrcode me-2 text-teal"></i> <span data-i18n="emergency_qr">{{ t('emergency_qr', 'Your Emergency QR Code') }}</span></h6>
+        <img src="{{ qr_code }}" alt="Health QR Code" class="img-fluid mx-auto mb-2 border rounded-3 p-2 bg-white shadow-sm" style="max-width: 170px;">
+        <small class="text-muted d-block mt-2" data-i18n="vital_info">{{ t('vital_info', 'Show this QR to doctors or emergency healthcare workers for quick vital info.') }}</small>
       </div>
 
       <!-- Pending Doctor Consent Requests -->
       {% if pending_consents %}
-        <div class="card border-warning shadow-sm rounded-3 mb-4">
-          <div class="card-header bg-warning text-dark py-2 font-semibold" data-i18n="request_consent">
+        <div class="card border-0 shadow-sm rounded-3 mb-4" style="background-color: #fef3c7;">
+          <div class="card-header bg-warning text-dark py-2 font-semibold fw-bold" data-i18n="request_consent">
             <i class="fa-solid fa-shield-halved me-1"></i> {{ t('request_consent', 'Doctor Access Request Pending') }}
           </div>
           <div class="card-body">
             {% for consent in pending_consents %}
               <div class="mb-3 border-bottom pb-2">
-                <div class="fw-bold">{{ consent.doctor_name }}</div>
+                <div class="fw-bold text-dark">{{ consent.doctor_name }}</div>
                 <small class="text-muted d-block">{{ consent.hospital_name }}</small>
                 <div class="d-flex gap-2 mt-2">
                   <a href="{{ url_for('worker.consent_action', consent_id=consent.id, action='approve') }}" class="btn btn-sm btn-success fw-bold flex-fill rounded-pill" data-i18n="approve_consent">{{ t('approve_consent', 'Approve 24h') }}</a>
@@ -176,9 +176,9 @@
       {% endif %}
 
       <!-- Upcoming Screening Camps -->
-      <div class="card custom-card mb-4">
-        <div class="card-header bg-white py-3">
-          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-campground me-2"></i> <span data-i18n="free_health_camps">{{ t('free_health_camps', 'Free Health Screening Camps') }}</span></h6>
+      <div class="card custom-card mb-4 border-0">
+        <div class="card-header bg-white py-3 border-bottom">
+          <h6 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-campground me-2 text-success"></i> <span data-i18n="free_health_camps">{{ t('free_health_camps', 'Free Health Screening Camps') }}</span></h6>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">
@@ -187,7 +187,7 @@
                 <div class="fw-bold text-dark">{{ camp.title }}</div>
                 <small class="text-muted d-block"><i class="fa-solid fa-location-dot me-1 text-danger"></i> {{ camp.location }}</small>
                 <small class="text-primary d-block mb-2"><i class="fa-solid fa-calendar me-1"></i> Date: {{ camp.camp_date }} ({{ camp.camp_time }})</small>
-                <a href="{{ url_for('worker.register_camp', camp_id=camp.id) }}" class="btn btn-sm btn-info text-dark fw-bold rounded-pill" data-i18n="register_camp_btn">{{ t('register_camp_btn', 'Register for Free Camp') }}</a>
+                <a href="{{ url_for('worker.register_camp', camp_id=camp.id) }}" class="btn btn-sm btn-teal-primary fw-bold" data-i18n="register_camp_btn">{{ t('register_camp_btn', 'Register for Free Camp') }}</a>
               </div>
             {% endfor %}
           </div>
@@ -195,9 +195,9 @@
       </div>
 
       <!-- Public Announcements -->
-      <div class="card custom-card">
-        <div class="card-header bg-white py-3">
-          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-bullhorn me-2"></i> <span data-i18n="govt_announcements">{{ t('govt_announcements', 'Government Announcements') }}</span></h6>
+      <div class="card custom-card border-0">
+        <div class="card-header bg-white py-3 border-bottom">
+          <h6 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-bullhorn me-2 text-info"></i> <span data-i18n="govt_announcements">{{ t('govt_announcements', 'Government Announcements') }}</span></h6>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">

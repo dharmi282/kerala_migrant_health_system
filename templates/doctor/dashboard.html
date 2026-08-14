@@ -5,15 +5,15 @@
 {% block content %}
 <div class="container py-4">
   <!-- Doctor Header Banner -->
-  <div class="card border-0 shadow-sm rounded-4 bg-dark text-white p-4 mb-4" style="background: linear-gradient(135deg, #1e293b 0%, #0d5c75 100%);">
+  <div class="card border-0 shadow-sm rounded-4 text-white p-4 mb-4" style="background: linear-gradient(135deg, var(--navy-heading) 0%, var(--teal-primary) 100%);">
     <div class="row align-items-center">
       <div class="col-lg-8">
-        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold" data-i18n="doctor_portal">{{ t('doctor_portal', 'Healthcare Professional Portal') }}</span>
-        <h2 class="fw-bold mb-1">Dr. {{ doctor.full_name }}</h2>
-        <p class="mb-0 text-white-50">License: <code>{{ doctor.license_number }}</code> | Affiliation: <strong>{{ doctor.hospital_name }}</strong> ({{ doctor.district }})</p>
+        <span class="badge px-3 py-1 rounded-pill mb-2 fw-bold" style="background-color: #fef3c7; color: #92400e;" data-i18n="doctor_portal">{{ t('doctor_portal', 'Healthcare Professional Portal') }}</span>
+        <h2 class="fw-bold mb-1 text-white">Dr. {{ doctor.full_name }}</h2>
+        <p class="mb-0 text-white-50">License: <code class="bg-white text-dark px-2 py-0 rounded">{{ doctor.license_number }}</code> | Affiliation: <strong class="text-white">{{ doctor.hospital_name }}</strong> ({{ doctor.district }})</p>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="{{ url_for('doctor.patient_search') }}" class="btn btn-info btn-lg rounded-pill fw-bold text-dark shadow-sm">
+        <a href="{{ url_for('doctor.patient_search') }}" class="btn btn-light btn-lg rounded-pill fw-bold shadow-sm" style="color: var(--teal-primary);">
           <i class="fa-solid fa-magnifying-glass me-2"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Search Patient / QR') }}</span>
         </a>
       </div>
@@ -21,12 +21,12 @@
   </div>
 
   <!-- Search Patient Quick Bar -->
-  <div class="card custom-card p-4 mb-4">
-    <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-qrcode me-2"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Instant Patient Lookup') }}</span></h5>
+  <div class="card custom-card p-4 mb-4 border-0">
+    <h5 class="fw-bold mb-3" style="color: var(--navy-heading);"><i class="fa-solid fa-qrcode me-2 text-teal"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Instant Patient Lookup') }}</span></h5>
     <form method="GET" action="{{ url_for('doctor.patient_search') }}">
       <div class="input-group input-group-lg">
         <input type="text" name="q" class="form-control" placeholder="Enter Digital Health ID (e.g. KL-MW-10245), Name, or Phone number..." required>
-        <button type="submit" class="btn btn-primary fw-bold px-4">
+        <button type="submit" class="btn btn-teal-primary px-4">
           <i class="fa-solid fa-magnifying-glass me-1"></i> <span data-i18n="search">{{ t('search', 'Search Patient') }}</span>
         </button>
       </div>
@@ -37,10 +37,10 @@
   <div class="row g-4">
     <!-- Recent Consultations Table -->
     <div class="col-lg-8">
-      <div class="card custom-card h-100">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i> <span data-i18n="recent_consultations">{{ t('recent_consultations', 'Recent Consultations Logged') }}</span></h5>
-          <span class="badge bg-secondary">{{ recent_records|length }} Recent</span>
+      <div class="card custom-card h-100 border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i> <span data-i18n="recent_consultations">{{ t('recent_consultations', 'Recent Consultations Logged') }}</span></h5>
+          <span class="badge bg-secondary rounded-pill px-3">{{ recent_records|length }} Recent</span>
         </div>
         <div class="card-body p-0">
           {% if recent_records %}
@@ -66,8 +66,8 @@
                       <td><span class="badge bg-info text-dark">{{ rec.diagnosis }}</span></td>
                       <td><small class="text-warning fw-semibold">{{ rec.follow_up_date or 'None' }}</small></td>
                       <td>
-                        <a href="{{ url_for('doctor.patient_detail', health_id=rec.worker.health_id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                          <i class="fa-solid fa-folder-open"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span>
+                        <a href="{{ url_for('doctor.patient_detail', health_id=rec.worker.health_id) }}" class="btn btn-sm btn-navy-outline">
+                          <i class="fa-solid fa-folder-open me-1"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span>
                         </a>
                       </td>
                     </tr>
@@ -84,9 +84,9 @@
 
     <!-- Active & Pending Consent Permissions -->
     <div class="col-lg-4">
-      <div class="card custom-card mb-4">
-        <div class="card-header bg-white py-3">
-          <h6 class="fw-bold m-0 text-warning text-dark"><i class="fa-solid fa-hourglass-half me-2"></i> <span data-i18n="consent_pending">{{ t('consent_pending', 'Pending Consent Requests') }}</span></h6>
+      <div class="card custom-card mb-4 border-0">
+        <div class="card-header bg-white py-3 border-bottom">
+          <h6 class="fw-bold m-0" style="color: #b45309;"><i class="fa-solid fa-hourglass-half me-2"></i> <span data-i18n="consent_pending">{{ t('consent_pending', 'Pending Consent Requests') }}</span></h6>
         </div>
         <div class="card-body p-0">
           {% if pending_consents %}
@@ -105,8 +105,8 @@
         </div>
       </div>
 
-      <div class="card custom-card">
-        <div class="card-header bg-white py-3">
+      <div class="card custom-card border-0">
+        <div class="card-header bg-white py-3 border-bottom">
           <h6 class="fw-bold m-0 text-success"><i class="fa-solid fa-shield-circle-check me-2"></i> <span data-i18n="consent_approved">{{ t('consent_approved', 'Active Approved Patients') }}</span></h6>
         </div>
         <div class="card-body p-0">
@@ -118,7 +118,7 @@
                     <div class="fw-bold text-dark">{{ c.worker.full_name }}</div>
                     <small class="text-muted font-monospace">{{ c.worker.health_id }}</small>
                   </div>
-                  <a href="{{ url_for('doctor.patient_detail', health_id=c.worker.health_id) }}" class="btn btn-sm btn-success rounded-pill fw-bold" data-i18n="view">{{ t('view', 'Open Record') }}</a>
+                  <a href="{{ url_for('doctor.patient_detail', health_id=c.worker.health_id) }}" class="btn btn-sm btn-teal-primary fw-bold" data-i18n="view">{{ t('view', 'Open Record') }}</a>
                 </div>
               {% endfor %}
             </div>

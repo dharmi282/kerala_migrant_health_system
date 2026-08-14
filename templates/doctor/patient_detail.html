@@ -8,11 +8,11 @@
   <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div class="d-flex align-items-center gap-3">
-        <div class="bg-primary text-white p-3 rounded-circle fs-3 font-monospace fw-bold">
+        <div class="rounded-circle p-3 fs-3 font-monospace fw-bold text-white d-flex align-items-center justify-content-center" style="width:60px; height:60px; background: linear-gradient(135deg, var(--navy-heading) 0%, var(--teal-primary) 100%);">
           {{ worker.full_name[0] }}
         </div>
         <div>
-          <h3 class="fw-bold m-0 text-dark">{{ worker.full_name }}</h3>
+          <h3 class="fw-bold m-0" style="color: var(--navy-heading);">{{ worker.full_name }}</h3>
           <p class="m-0 text-muted font-monospace">
             <span data-i18n="digital_health_id">{{ t('digital_health_id', 'Health ID') }}</span>: <strong class="text-primary fs-5">{{ worker.health_id }}</strong> | <span data-i18n="age">{{ t('age', 'Age') }}</span>/<span data-i18n="gender">{{ t('gender', 'Gender') }}</span>: <strong>{{ worker.age }} Yrs / {{ worker.gender }}</strong> | <span data-i18n="blood_group">{{ t('blood_group', 'Blood') }}</span>: <span class="badge bg-danger">{{ worker.blood_group }}</span>
           </p>
@@ -22,10 +22,10 @@
 
       <div class="d-flex flex-wrap gap-2">
         {% if is_authorized %}
-          <a href="{{ url_for('doctor.add_record', health_id=worker.health_id) }}" class="btn btn-success rounded-pill fw-bold">
+          <a href="{{ url_for('doctor.add_record', health_id=worker.health_id) }}" class="btn btn-teal-primary fw-bold">
             <i class="fa-solid fa-plus me-1"></i> <span data-i18n="add_consultation">{{ t('add_consultation', 'Add Consultation') }}</span>
           </a>
-          <a href="{{ url_for('doctor.screening', health_id=worker.health_id) }}" class="btn btn-info text-dark rounded-pill fw-bold">
+          <a href="{{ url_for('doctor.screening', health_id=worker.health_id) }}" class="btn btn-navy-outline fw-bold">
             <i class="fa-solid fa-square-poll-vertical me-1"></i> <span data-i18n="screening">{{ t('screening', 'Record Screening') }}</span>
           </a>
         {% else %}
@@ -41,7 +41,7 @@
 
   <!-- Consent Status Banner -->
   {% if not is_authorized %}
-    <div class="alert alert-warning border-2 border-warning p-4 rounded-4 shadow-sm mb-4">
+    <div class="alert alert-warning border-0 p-4 rounded-4 shadow-sm mb-4" style="background-color: #fef3c7; border-left: 6px solid #d97706 !important;">
       <div class="d-flex align-items-center gap-3">
         <i class="fa-solid fa-shield-halved fs-1 text-warning"></i>
         <div>
@@ -53,37 +53,37 @@
       </div>
     </div>
   {% else %}
-    <div class="alert alert-success p-3 rounded-4 shadow-sm mb-4 d-flex align-items-center justify-content-between">
+    <div class="alert alert-success p-3 rounded-4 shadow-sm mb-4 d-flex align-items-center justify-content-between border-0" style="background-color: #ecfdf5; border-left: 6px solid #059669 !important;">
       <div>
-        <i class="fa-solid fa-circle-check me-2"></i>
+        <i class="fa-solid fa-circle-check text-success me-2"></i>
         <strong data-i18n="consent_approved">{{ t('consent_approved', 'Consent Active') }}:</strong> Granted 24-hour medical history access by patient.
       </div>
-      <span class="badge bg-dark">Security Audit Logged</span>
+      <span class="badge bg-dark rounded-pill px-3">Security Audit Logged</span>
     </div>
   {% endif %}
 
   <!-- Patient Vitals Summary Cards -->
   <div class="row g-3 mb-4">
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-danger">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-danger">
         <small class="text-muted text-uppercase fs-8" data-i18n="critical_allergies">{{ t('critical_allergies', 'KNOWN ALLERGIES') }}</small>
         <div class="fw-bold text-danger fs-6 mt-1">{{ worker.allergies or 'None' }}</div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-warning">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-warning">
         <small class="text-muted text-uppercase fs-8" data-i18n="major_diseases">{{ t('major_diseases', 'EXISTING DISEASES') }}</small>
         <div class="fw-bold text-dark fs-6 mt-1">{{ worker.existing_diseases or 'None' }}</div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-info">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-info">
         <small class="text-muted text-uppercase fs-8" data-i18n="active_medication">{{ t('active_medication', 'CURRENT MEDICINES') }}</small>
         <div class="fw-bold text-dark fs-6 mt-1">{{ worker.current_medications or 'None' }}</div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-success">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-success">
         <small class="text-muted text-uppercase fs-8" data-i18n="vaccination_status">{{ t('vaccination_status', 'VACCINATION STATUS') }}</small>
         <div class="fw-bold text-success fs-6 mt-1">{{ worker.vaccination_status }}</div>
       </div>
@@ -91,21 +91,21 @@
   </div>
 
   {% if is_authorized %}
-    <!-- Consultation History & Documents Tabs -->
-    <div class="card custom-card">
-      <div class="card-header bg-white py-3">
-        <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-notes-medical me-2"></i> <span data-i18n="medical_records">{{ t('medical_records', 'Full Medical History & Diagnostics') }}</span></h5>
+    <!-- Consultation History & Diagnostics -->
+    <div class="card custom-card border-0">
+      <div class="card-header bg-white py-3 border-bottom">
+        <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-notes-medical me-2 text-primary"></i> <span data-i18n="medical_records">{{ t('medical_records', 'Full Medical History & Diagnostics') }}</span></h5>
       </div>
       <div class="card-body">
         {% if records %}
           <div class="timeline">
             {% for rec in records %}
               <div class="timeline-item">
-                <div class="card border-0 shadow-sm rounded-3 p-3 bg-light">
-                  <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="card border-0 shadow-sm rounded-3 p-4" style="background-color: var(--bg-page);">
+                  <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
                     <div>
                       <h5 class="fw-bold text-dark m-0">{{ rec.diagnosis }}</h5>
-                      <small class="text-primary fw-semibold"><i class="fa-solid fa-hospital me-1"></i> {{ rec.hospital_name }} ({{ rec.doctor_name }})</small>
+                      <small class="fw-semibold" style="color: var(--teal-primary);"><i class="fa-solid fa-hospital me-1"></i> {{ rec.hospital_name }} ({{ rec.doctor_name }})</small>
                     </div>
                     <span class="badge bg-secondary">{{ rec.visit_date }}</span>
                   </div>
@@ -122,8 +122,8 @@
                   </div>
 
                   {% if rec.prescription_summary %}
-                    <div class="bg-white p-2 rounded border mb-2">
-                      <strong class="text-success small d-block"><i class="fa-solid fa-prescription me-1"></i> <span data-i18n="prescription_details">{{ t('prescription_details', 'Prescribed Medicines') }}</span>:</strong>
+                    <div class="bg-white p-3 rounded-3 border mb-2">
+                      <strong class="text-success small d-block mb-1"><i class="fa-solid fa-prescription me-1"></i> <span data-i18n="prescription_details">{{ t('prescription_details', 'Prescribed Medicines') }}</span>:</strong>
                       <div class="small text-dark">{{ rec.prescription_summary }}</div>
                     </div>
                   {% endif %}
@@ -136,7 +136,7 @@
             {% endfor %}
           </div>
         {% else %}
-          <p class="text-muted m-0" data-i18n="no_records">{{ t('no_records', 'No past medical consultations logged.') }}</p>
+          <p class="text-muted m-0 p-3 text-center" data-i18n="no_records">{{ t('no_records', 'No past medical consultations logged.') }}</p>
         {% endif %}
       </div>
     </div>

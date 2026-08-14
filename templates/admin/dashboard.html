@@ -5,15 +5,15 @@
 {% block content %}
 <div class="container py-4">
   <!-- Government Header Banner -->
-  <div class="card border-0 shadow-sm rounded-4 bg-dark text-white p-4 mb-4" style="background: linear-gradient(135deg, #063544 0%, #0d5c75 100%);">
+  <div class="card border-0 shadow-sm rounded-4 text-white p-4 mb-4" style="background: linear-gradient(135deg, var(--navy-heading) 0%, var(--teal-primary) 100%);">
     <div class="row align-items-center">
       <div class="col-lg-8">
-        <span class="badge bg-danger px-3 py-1 rounded-pill mb-2 fw-bold"><i class="fa-solid fa-flag me-1"></i> <span data-i18n="govt_kerala">{{ t('govt_kerala', 'Government of Kerala') }}</span></span>
-        <h2 class="fw-bold mb-1" data-i18n="govt_portal">{{ t('govt_portal', 'Migrant Health Policy & Analytics Control Portal') }}</h2>
+        <span class="badge px-3 py-1 rounded-pill mb-2 fw-bold" style="background-color: #fee2e2; color: #b91c1c;"><i class="fa-solid fa-flag me-1"></i> <span data-i18n="govt_kerala">{{ t('govt_kerala', 'Government of Kerala') }}</span></span>
+        <h2 class="fw-bold mb-1 text-white" data-i18n="govt_portal">{{ t('govt_portal', 'Migrant Health Policy & Analytics Control Portal') }}</h2>
         <p class="mb-0 text-white-50" data-i18n="dept_name">{{ t('dept_name', 'Department of Health Services & Labour Welfare | Kerala Digital Health Initiative') }}</p>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="{{ url_for('admin.analytics') }}" class="btn btn-info btn-lg rounded-pill fw-bold text-dark shadow-sm">
+        <a href="{{ url_for('admin.analytics') }}" class="btn btn-light btn-lg rounded-pill fw-bold shadow-sm" style="color: var(--teal-primary);">
           <i class="fa-solid fa-chart-pie me-2"></i> <span data-i18n="district_analytics">{{ t('district_analytics', 'District Analytics') }}</span>
         </a>
       </div>
@@ -23,13 +23,13 @@
   <!-- Key Metrics Stat Cards -->
   <div class="row g-4 mb-4">
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-primary">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-primary">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <div class="fs-3 fw-bold text-primary">{{ total_workers }}</div>
+            <div class="fs-3 fw-bold" style="color: var(--navy-heading);">{{ total_workers }}</div>
             <div class="small text-muted fw-semibold" data-i18n="total_workers">{{ t('total_workers', 'Total Migrant Workers') }}</div>
           </div>
-          <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle">
+          <div class="rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:52px; height:52px; background-color: #e0f2fe; color: #0284c7;">
             <i class="fa-solid fa-users fs-4"></i>
           </div>
         </div>
@@ -37,13 +37,13 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-success">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-success">
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <div class="fs-3 fw-bold text-success">{{ total_screenings }}</div>
             <div class="small text-muted fw-semibold" data-i18n="camp_screenings">{{ t('camp_screenings', 'Camp Screenings') }}</div>
           </div>
-          <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle">
+          <div class="rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:52px; height:52px; background-color: #ecfdf5; color: #059669;">
             <i class="fa-solid fa-clipboard-check fs-4"></i>
           </div>
         </div>
@@ -51,13 +51,13 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-info">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-info">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <div class="fs-3 fw-bold text-info">{{ vaccinated_workers }}</div>
+            <div class="fs-3 fw-bold" style="color: var(--teal-accent);">{{ vaccinated_workers }}</div>
             <div class="small text-muted fw-semibold" data-i18n="vaccinated_workers">{{ t('vaccinated_workers', 'Vaccinated Workers') }}</div>
           </div>
-          <div class="bg-info bg-opacity-10 text-info p-3 rounded-circle">
+          <div class="rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:52px; height:52px; background-color: #f0fdfa; color: #008080;">
             <i class="fa-solid fa-syringe fs-4"></i>
           </div>
         </div>
@@ -65,13 +65,13 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card custom-card p-3 border-start border-4 border-warning">
+      <div class="card custom-card p-3 border-0 border-start border-4 border-warning">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <div class="fs-3 fw-bold text-warning text-dark">{{ total_records }}</div>
+            <div class="fs-3 fw-bold" style="color: #d97706;">{{ total_records }}</div>
             <div class="small text-muted fw-semibold" data-i18n="medical_consultations">{{ t('medical_consultations', 'Medical Consultations') }}</div>
           </div>
-          <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle">
+          <div class="rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:52px; height:52px; background-color: #fef3c7; color: #d97706;">
             <i class="fa-solid fa-file-medical fs-4"></i>
           </div>
         </div>
@@ -83,10 +83,10 @@
   <div class="row g-4">
     <!-- Audit Trail -->
     <div class="col-lg-8">
-      <div class="card custom-card h-100">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h5 class="fw-bold m-0 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i> <span data-i18n="security_audit_trail">{{ t('security_audit_trail', 'Real-time Security Audit Trail') }}</span></h5>
-          <a href="{{ url_for('admin.audit_logs') }}" class="btn btn-sm btn-outline-primary rounded-pill" data-i18n="view_all">{{ t('view_all', 'View All Logs') }}</a>
+      <div class="card custom-card h-100 border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-clipboard-list me-2 text-primary"></i> <span data-i18n="security_audit_trail">{{ t('security_audit_trail', 'Real-time Security Audit Trail') }}</span></h5>
+          <a href="{{ url_for('admin.audit_logs') }}" class="btn btn-sm btn-navy-outline" data-i18n="view_all">{{ t('view_all', 'View All Logs') }}</a>
         </div>
         <div class="card-body p-0">
           <div class="table-responsive">
@@ -127,10 +127,10 @@
 
     <!-- Right Admin Actions -->
     <div class="col-lg-4">
-      <div class="card custom-card mb-4">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-campground me-2"></i> <span data-i18n="health_camps">{{ t('health_camps', 'Health Screening Camps') }}</span></h6>
-          <a href="{{ url_for('admin.health_camps') }}" class="btn btn-sm btn-outline-success rounded-pill">+ Create Camp</a>
+      <div class="card custom-card mb-4 border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h6 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-campground me-2 text-success"></i> <span data-i18n="health_camps">{{ t('health_camps', 'Health Screening Camps') }}</span></h6>
+          <a href="{{ url_for('admin.health_camps') }}" class="btn btn-sm btn-teal-primary">+ Create Camp</a>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">
@@ -144,10 +144,10 @@
         </div>
       </div>
 
-      <div class="card custom-card">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-bullhorn me-2"></i> <span data-i18n="govt_announcements">{{ t('govt_announcements', 'Public Announcements') }}</span></h6>
-          <a href="{{ url_for('admin.announcements') }}" class="btn btn-sm btn-outline-primary rounded-pill">+ Publish</a>
+      <div class="card custom-card border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+          <h6 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-bullhorn me-2 text-info"></i> <span data-i18n="govt_announcements">{{ t('govt_announcements', 'Public Announcements') }}</span></h6>
+          <a href="{{ url_for('admin.announcements') }}" class="btn btn-sm btn-navy-outline">+ Publish</a>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">

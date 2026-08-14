@@ -5,7 +5,7 @@
 {% block content %}
 <div class="container py-4">
   <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
-    <h3 class="fw-bold text-primary mb-3"><i class="fa-solid fa-magnifying-glass me-2"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Worker Patient Search & QR Scan') }}</span></h3>
+    <h3 class="fw-bold mb-3" style="color: var(--navy-heading);"><i class="fa-solid fa-magnifying-glass me-2 text-teal"></i> <span data-i18n="search_patient">{{ t('search_patient', 'Worker Patient Search & QR Scan') }}</span></h3>
     <form method="GET" action="{{ url_for('doctor.patient_search') }}" class="row g-3">
       <div class="col-md-7">
         <input type="text" name="q" class="form-control form-control-lg" placeholder="Search by Health ID (e.g. KL-MW-10245), Name, or Phone..." value="{{ query }}">
@@ -19,16 +19,16 @@
         </select>
       </div>
       <div class="col-md-2">
-        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold" data-i18n="search">{{ t('search', 'Search') }}</button>
+        <button type="submit" class="btn btn-teal-primary btn-lg w-100 fw-bold" data-i18n="search">{{ t('search', 'Search') }}</button>
       </div>
     </form>
   </div>
 
   <!-- Search Results Table -->
   {% if workers %}
-    <div class="card custom-card">
-      <div class="card-header bg-white py-3">
-        <h5 class="fw-bold m-0 text-dark">Search Results (Found {{ workers|length }} Worker Profiles)</h5>
+    <div class="card custom-card border-0">
+      <div class="card-header bg-white py-3 border-bottom">
+        <h5 class="fw-bold m-0" style="color: var(--navy-heading);">Search Results (Found {{ workers|length }} Worker Profiles)</h5>
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
@@ -55,8 +55,8 @@
                   <td>{{ w.native_state }}</td>
                   <td>
                     <div class="d-flex gap-2">
-                      <a href="{{ url_for('doctor.patient_detail', health_id=w.health_id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                        <i class="fa-solid fa-folder-open"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span>
+                      <a href="{{ url_for('doctor.patient_detail', health_id=w.health_id) }}" class="btn btn-sm btn-navy-outline">
+                        <i class="fa-solid fa-folder-open me-1"></i> <span data-i18n="profile">{{ t('profile', 'Profile') }}</span>
                       </a>
                       <form method="POST" action="{{ url_for('doctor.request_consent', worker_id=w.id) }}" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-warning text-dark rounded-pill fw-bold">
@@ -73,7 +73,7 @@
       </div>
     </div>
   {% elif query or selected_district %}
-    <div class="alert alert-info text-center p-4 rounded-4 shadow-sm">
+    <div class="alert alert-info text-center p-4 rounded-4 shadow-sm border-0 bg-white">
       <i class="fa-solid fa-triangle-exclamation fs-3 d-block mb-2 text-warning"></i>
       <h5>No migrant workers matching '{{ query }}' found.</h5>
       <p class="m-0 text-muted" data-i18n="no_records">{{ t('no_records', 'Verify the Digital Health ID or register the worker if new.') }}</p>

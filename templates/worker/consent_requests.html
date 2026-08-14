@@ -6,19 +6,19 @@
 <div class="container py-4">
   <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
     <div class="d-flex align-items-center gap-3">
-      <div class="bg-primary text-white p-3 rounded-circle fs-3">
+      <div class="rounded-circle p-3 fs-3 d-flex align-items-center justify-content-center" style="width:58px; height:58px; background-color: #f0fdfa; color: var(--teal-primary);">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <div>
-        <h3 class="fw-bold m-0 text-primary" data-i18n="consents">{{ t('consents', 'Patient Access Consent Management') }}</h3>
+        <h3 class="fw-bold m-0" style="color: var(--navy-heading);" data-i18n="consents">{{ t('consents', 'Patient Access Consent Management') }}</h3>
         <p class="text-muted m-0" data-i18n="consent_access">{{ t('consent_access', 'You own your health data. Doctors can view your full medical history only with your explicit permission.') }}</p>
       </div>
     </div>
   </div>
 
-  <div class="card custom-card">
-    <div class="card-header bg-white py-3">
-      <h5 class="fw-bold m-0 text-dark"><i class="fa-solid fa-user-lock me-2 text-warning"></i> <span data-i18n="consent_access">{{ t('consent_access', 'Access Permission History') }}</span></h5>
+  <div class="card custom-card border-0">
+    <div class="card-header bg-white py-3 border-bottom">
+      <h5 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-user-lock me-2 text-warning"></i> <span data-i18n="consent_access">{{ t('consent_access', 'Access Permission History') }}</span></h5>
     </div>
     <div class="card-body p-0">
       {% if consents %}
@@ -57,7 +57,7 @@
                   </td>
                   <td>
                     {% if c.status == 'pending' %}
-                      <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='approve') }}" class="btn btn-sm btn-success rounded-pill fw-bold me-1" data-i18n="approve_consent">{{ t('approve_consent', 'Grant 24h Access') }}</a>
+                      <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='approve') }}" class="btn btn-sm btn-teal-primary fw-bold me-1" data-i18n="approve_consent">{{ t('approve_consent', 'Grant 24h Access') }}</a>
                       <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='deny') }}" class="btn btn-sm btn-outline-danger rounded-pill" data-i18n="deny_consent">{{ t('deny_consent', 'Deny') }}</a>
                     {% elif c.status == 'approved' %}
                       <a href="{{ url_for('worker.consent_action', consent_id=c.id, action='revoke') }}" class="btn btn-sm btn-danger rounded-pill fw-bold" data-i18n="revoke_consent">{{ t('revoke_consent', 'Revoke Access Now') }}</a>

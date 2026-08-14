@@ -7,7 +7,7 @@
   <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div>
-        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i> Security Audit Trail & Access Logs</h2>
+        <h2 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-clipboard-list text-teal me-2"></i> Security Audit Trail & Access Logs</h2>
         <p class="text-muted m-0">Immutable tracking of patient record views, consent approvals, emergency QR scans, and system actions</p>
       </div>
 
@@ -19,16 +19,16 @@
           <option value="admin" {% if filter_role == 'admin' %}selected{% endif %}>Government Admin</option>
         </select>
         <input type="text" name="q" class="form-control" placeholder="Search Action / Health ID..." value="{{ query }}">
-        <button type="submit" class="btn btn-primary fw-bold">Filter</button>
+        <button type="submit" class="btn btn-teal-primary fw-bold">Filter</button>
       </form>
     </div>
   </div>
 
-  <div class="card custom-card">
+  <div class="card custom-card border-0">
     <div class="card-body p-0">
       <div class="table-responsive">
         <table class="table table-hover align-middle m-0">
-          <thead class="table-dark">
+          <thead class="table-light">
             <tr>
               <th>Timestamp</th>
               <th>Role</th>

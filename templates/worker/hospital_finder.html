@@ -7,7 +7,7 @@
   <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div>
-        <h2 class="fw-bold m-0 text-primary"><i class="fa-solid fa-hospital me-2"></i> <span data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Kerala Healthcare Facility Directory') }}</span></h2>
+        <h2 class="fw-bold m-0" style="color: var(--navy-heading);"><i class="fa-solid fa-hospital text-teal me-2"></i> <span data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Kerala Healthcare Facility Directory') }}</span></h2>
         <p class="text-muted m-0" data-i18n="hospitals">{{ t('hospitals', 'Find free Government Hospitals, Primary Health Centers (PHCs), and Casualty Units') }}</p>
       </div>
 
@@ -20,17 +20,17 @@
           {% endfor %}
         </select>
         {% if selected_district %}
-          <a href="{{ url_for('worker.hospital_finder') }}" class="btn btn-outline-secondary">Reset</a>
+          <a href="{{ url_for('worker.hospital_finder') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
         {% endif %}
       </form>
     </div>
   </div>
 
   <!-- OpenStreetMap Leaflet Interactive Map -->
-  <div class="card custom-card mb-4 overflow-hidden">
-    <div class="card-header bg-dark text-white py-2 d-flex justify-content-between align-items-center">
+  <div class="card custom-card mb-4 overflow-hidden border-0">
+    <div class="card-header text-white py-2 d-flex justify-content-between align-items-center" style="background-color: var(--navy-heading);">
       <span class="fw-bold"><i class="fa-solid fa-map-location-dot me-2 text-info"></i> <span data-i18n="nearby_hospitals">{{ t('nearby_hospitals', 'Facility Locator') }}</span></span>
-      <span class="badge bg-success">Live Map View</span>
+      <span class="badge bg-success rounded-pill px-3">Live Interactive Map</span>
     </div>
     <div id="hospitalMap" style="height: 380px;" class="w-100"></div>
   </div>
@@ -39,10 +39,10 @@
   <div class="row g-4">
     {% for hosp in hospitals %}
       <div class="col-md-6">
-        <div class="card custom-card h-100 p-4">
+        <div class="card custom-card h-100 p-4 border-0">
           <div class="d-flex justify-content-between align-items-start mb-2">
             <div>
-              <h5 class="fw-bold m-0 text-primary">{{ hosp.name }}</h5>
+              <h5 class="fw-bold m-0" style="color: var(--navy-heading);">{{ hosp.name }}</h5>
               <span class="badge bg-info text-dark mt-1">{{ hosp.facility_type }}</span>
             </div>
             {% if hosp.emergency_available %}
@@ -55,7 +55,7 @@
 
           <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
             <span class="fw-bold text-dark"><i class="fa-solid fa-phone text-success me-1"></i> {{ hosp.phone }}</span>
-            <a href="tel:{{ hosp.phone }}" class="btn btn-sm btn-outline-primary rounded-pill fw-bold" data-i18n="call">{{ t('call', 'Call Facility') }}</a>
+            <a href="tel:{{ hosp.phone }}" class="btn btn-sm btn-teal-primary fw-bold" data-i18n="call">{{ t('call', 'Call Facility') }}</a>
           </div>
         </div>
       </div>

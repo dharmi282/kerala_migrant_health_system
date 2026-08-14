@@ -6,53 +6,53 @@
 <div class="container py-5">
   <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
-      <div class="card border-0 shadow-lg rounded-4 p-4">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white">
         <div class="text-center mb-4">
-          <div class="bg-primary bg-opacity-10 text-primary rounded-circle mx-auto p-3 d-inline-flex mb-2">
+          <div class="rounded-circle mx-auto p-3 d-inline-flex mb-3 shadow-sm" style="width:68px; height:68px; background-color: #f0fdfa; color: #008080; align-items:center; justify-content:center;">
             <i class="fa-solid fa-user-lock fs-2"></i>
           </div>
-          <h3 class="fw-bold">{% if forgot_mode %}<span data-i18n="reset_password">{{ t('reset_password', 'Reset Password') }}</span>{% else %}<span data-i18n="login">{{ t('login', 'System Login') }}</span>{% endif %}</h3>
+          <h3 class="fw-bold" style="color: var(--navy-heading);">{% if forgot_mode %}<span data-i18n="reset_password">{{ t('reset_password', 'Reset Password') }}</span>{% else %}<span data-i18n="login">{{ t('login', 'System Login') }}</span>{% endif %}</h3>
           <p class="text-muted small" data-i18n="portal_subtitle">{{ t('portal_subtitle', 'Access your secure ArogyaSethu Kerala health portal') }}</p>
         </div>
 
         {% if forgot_mode %}
           <form method="POST" action="{{ url_for('auth.forgot_password') }}">
             <div class="mb-3">
-              <label class="form-label fw-bold" data-i18n="email">{{ t('email', 'Enter Registered Email') }}</label>
+              <label class="form-label fw-bold small text-muted text-uppercase" data-i18n="email">{{ t('email', 'Enter Registered Email') }}</label>
               <input type="email" name="email" class="form-control form-control-lg" placeholder="e.g. worker@kerala.gov.in" data-i18n-placeholder="email" required>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold" data-i18n="send_reset_link">{{ t('send_reset_link', 'Send Reset Link') }}</button>
+            <button type="submit" class="btn btn-teal-primary btn-lg w-100 fw-bold mt-2" data-i18n="send_reset_link">{{ t('send_reset_link', 'Send Reset Link') }}</button>
             <div class="text-center mt-3">
-              <a href="{{ url_for('auth.login') }}" class="text-decoration-none small" data-i18n="back_to_login">{{ t('back_to_login', 'Back to Login') }}</a>
+              <a href="{{ url_for('auth.login') }}" class="text-decoration-none small fw-semibold text-primary" data-i18n="back_to_login">{{ t('back_to_login', '← Back to Login') }}</a>
             </div>
           </form>
         {% else %}
           <form method="POST" action="{{ url_for('auth.login') }}">
             <div class="mb-3">
-              <label class="form-label fw-bold" data-i18n="email">{{ t('email', 'Email Address') }}</label>
+              <label class="form-label fw-bold small text-muted text-uppercase" data-i18n="email">{{ t('email', 'Email Address') }}</label>
               <input type="email" name="email" class="form-control form-control-lg" placeholder="worker@kerala.gov.in" required>
             </div>
             <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center">
-                <label class="form-label fw-bold" data-i18n="password">{{ t('password', 'Password') }}</label>
-                <a href="{{ url_for('auth.forgot_password') }}" class="small text-decoration-none" data-i18n="forgot_password">{{ t('forgot_password', 'Forgot password?') }}</a>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label fw-bold small text-muted text-uppercase m-0" data-i18n="password">{{ t('password', 'Password') }}</label>
+                <a href="{{ url_for('auth.forgot_password') }}" class="small text-decoration-none text-muted" data-i18n="forgot_password">{{ t('forgot_password', 'Forgot password?') }}</a>
               </div>
               <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required>
             </div>
-            <button type="submit" class="btn btn-info btn-lg w-100 text-dark fw-bold rounded-pill shadow-sm mb-3">
+            <button type="submit" class="btn btn-teal-primary btn-lg w-100 fw-bold shadow-sm mb-3 mt-2">
               <i class="fa-solid fa-right-to-bracket me-2"></i> <span data-i18n="login_btn">{{ t('login_btn', 'Login to Portal') }}</span>
             </button>
           </form>
 
           <div class="text-center border-top pt-3 mt-3">
-            <p class="small text-muted" data-i18n="tagline">Are you a new migrant worker in Kerala?</p>
-            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary rounded-pill w-100 fw-semibold">
+            <p class="small text-muted mb-2" data-i18n="tagline">Are you a new migrant worker in Kerala?</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-navy-outline w-100 fw-semibold">
               <i class="fa-solid fa-user-plus me-1"></i> <span data-i18n="register_btn">{{ t('register_btn', 'Register New Digital Health ID') }}</span>
             </a>
           </div>
 
-          <div class="bg-light p-3 rounded-3 mt-4 text-center border">
-            <small class="fw-bold text-dark d-block mb-1" data-i18n="demo_credentials">{{ t('demo_credentials', 'Quick Demo Login Shortcuts:') }}</small>
+          <div class="p-3 rounded-3 mt-4 text-center border" style="background-color: var(--bg-page);">
+            <small class="fw-bold text-dark d-block mb-2" data-i18n="demo_credentials">{{ t('demo_credentials', 'Quick Demo Login Shortcuts:') }}</small>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
               <button class="btn btn-sm btn-outline-info text-dark" onclick="fillCreds('worker@kerala.gov.in', 'Worker@123')"><span data-i18n="worker_portal_title">Worker</span></button>
               <button class="btn btn-sm btn-outline-warning text-dark" onclick="fillCreds('dr.rahul@health.kerala.gov.in', 'Doctor@123')"><span data-i18n="doctor_portal_title">Doctor</span></button>
